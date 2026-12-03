@@ -149,3 +149,29 @@ export function CrossEmblem({ className = '' }: { className?: string }) {
     </svg>
   )
 }
+
+/**
+ * The Orthodox Book Club mark: the three-bar cross rising from an open book,
+ * drawn in a 100 × 100 box with heavy shapes that stay legible down to 16px.
+ * public/favicon.svg uses the same geometry.
+ */
+export function BookClubMark({ className = '', title }: { className?: string; title?: string }) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      className={`aspect-square ${className}`}
+      fill="currentColor"
+      role={title ? 'img' : undefined}
+      aria-hidden={title ? undefined : true}
+    >
+      {title && <title>{title}</title>}
+      <rect x="45.5" y="4" width="9" height="62" rx="1.6" />
+      <rect x="37" y="13" width="26" height="7" rx="1.6" />
+      <rect x="23" y="27" width="54" height="9" rx="1.6" />
+      <rect x="35" y="48" width="30" height="6.5" rx="1.6" transform={`rotate(${FOOT_ANGLE} 50 51)`} />
+      {/* the open book: two pages, parted at the spine */}
+      <path d="M48.5 92 C39 86.5 22 84.5 6 87 V69 C22 66.5 39 68 48.5 74 Z" />
+      <path d="M51.5 92 C61 86.5 78 84.5 94 87 V69 C78 66.5 61 68 51.5 74 Z" />
+    </svg>
+  )
+}

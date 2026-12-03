@@ -6,11 +6,13 @@
     </linearGradient>
   </defs>
   <rect width="32" height="32" rx="7" fill="url(#g)"/>
-  <!-- three-bar Orthodox cross; the footrest rises on the viewer's left -->
-  <svg x="6" y="2.5" width="20" height="27" viewBox="0 0 100 140" fill="#ecd196">
-    <rect x="41.5" y="6" width="17" height="128" rx="3"/>
-    <rect x="31" y="16.8" width="38" height="14.5" rx="3"/>
-    <rect x="6" y="43.5" width="88" height="17" rx="3"/>
-    <rect x="26" y="96.8" width="48" height="14.5" rx="3" transform="rotate(17 50 104)"/>
+  <!-- Orthodox Book Club: the three-bar cross rising from an open book (see BookClubMark) -->
+  <svg x="3.5" y="3.5" width="25" height="25" viewBox="0 0 100 100" fill="#ecd196">
+    <rect x="45.5" y="4" width="9" height="62" rx="1.6"/>
+    <rect x="37" y="13" width="26" height="7" rx="1.6"/>
+    <rect x="23" y="27" width="54" height="9" rx="1.6"/>
+    <rect x="35" y="48" width="30" height="6.5" rx="1.6" transform="rotate(17 50 51)"/>
+    <path d="M48.5 92 C39 86.5 22 84.5 6 87 V69 C22 66.5 39 68 48.5 74 Z"/>
+    <path d="M51.5 92 C61 86.5 78 84.5 94 87 V69 C78 66.5 61 68 51.5 74 Z"/>
   </svg>
 </svg>

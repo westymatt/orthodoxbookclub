@@ -1,13 +1,15 @@
-import { ArrowRight, CalendarDays, Check, Clock, Download, NotebookPen, Printer, RotateCcw } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, Clock, Download, NotebookPen, Printer, RotateCcw, Users } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { LITURGICAL, listDuration, liturgicalGradient } from '../lib/liturgical'
 import { ScriptureRefs } from '../components/Devotional'
 import { OrthodoxCross } from '../components/OrthodoxCross'
+import { ShareButton } from '../components/ShareButton'
 import { BackLink, Ornament, PageTitle, ProgressBar } from '../components/ui'
 import { useLibrary } from '../data/context'
 import type { Library } from '../data/model'
 import { downloadText, formatMinutes, pageSpan, plural, readerHref } from '../lib/format'
+import { inviteUrl, longDate, parseStart } from '../lib/invite'
 import { notesMarkdown, useNotes, type NotesState } from '../lib/notes'
 import { planStatus, today, type PlanStatus } from '../lib/plan'
 import { clearRead, countRead, endPlan, isRead, setRead, startPlan, useProgress } from '../lib/progress'
@@ -46,7 +48,10 @@ export function ReadingListPage() {
       <BackLink to="/lists">All reading lists</BackLink>
 
       <header className="mt-6">
-        <p className="hidden text-sm text-muted print:block">{lib.site.title}</p>
+        <p className="hidden text-sm text-muted print:block">
+          {lib.site.title}
+          {lib.site.url && ` · ${new URL(lib.site.url).host}`}
+        </p>
         <div
           className="relative overflow-hidden rounded-2xl px-6 py-8 text-[#f6ead0] shadow-lg sm:px-10 sm:py-10 print:bg-none! print:p-0 print:text-ink print:shadow-none"
           style={liturgicalGradient(list.color, 120)}
@@ -83,6 +88,8 @@ export function ReadingListPage() {
           <p className="mt-8 text-lg leading-relaxed text-pretty text-ink/80">{list.description}</p>
         )}
       </header>
+
+      <InviteBanner list={list} planStart={plan?.start} />
 
       <div className="card mt-8 p-5 print:hidden">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -295,7 +302,7 @@ function PlanCard({ list, start, status }: { list: ReadingList; start?: string; 
 
   if (!start || !status) {
     return (
-      <div className="card mt-4 flex flex-col gap-3 p-5 sm:flex-row sm:items-center print:hidden">
+      <div className="card mt-4 flex flex-col gap-3 p-5 sm:flex-row sm:flex-wrap sm:items-center print:hidden">
         <CalendarDays className="size-5 shrink-0 text-gold" />
         <p className="flex-1 text-sm">
           <span className="font-medium">Read it as a plan.</span>{' '}
@@ -303,7 +310,7 @@ function PlanCard({ list, start, status }: { list: ReadingList; start?: string; 
             One section a {unit}, {plural(list.sections.length, unit)} in all. We will show where you should be.
           </span>
         </p>
-        <span className="flex items-center gap-2">
+        <span className="flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="plan-start">
             Start date
           </label>
@@ -318,11 +325,15 @@ function PlanCard({ list, start, status }: { list: ReadingList; start?: string; 
             Start plan
           </button>
         </span>
+        <p className="basis-full text-xs text-muted sm:pl-8">
+          Reading with others? Start the plan, then share the invite so everyone follows the same{' '}
+          {unit}. <Link to="/together" className="text-wine hover:underline">How to start a book club</Link>
+        </p>
       </div>
     )
   }
 
-  const started = new Date(`${start}T00:00`).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })
+  const started = longDate(start, false)
   const message = status.finished
     ? status.behind
       ? `The plan has ended, with ${plural(status.behind, 'reading')} still to read.`
@@ -359,9 +370,56 @@ function PlanCard({ list, start, status }: { list: ReadingList; start?: string; 
           {list.pace === 'daily' ? "Today's reading" : "This week's reading"}
         </a>
       )}
+      {!status.finished && (
+        <ShareButton
+          url={inviteUrl(location.href, list.id, start)}
+          title={list.title}
+          text={`Read “${list.title}” with me, one section a ${unit}, starting ${longDate(start, false)}.`}
+        />
+      )}
       <button className="btn py-1.5 text-muted hover:text-ink" onClick={() => endPlan(list.id)}>
         End plan
       </button>
+    </div>
+  )
+}
+
+/** Shown when the list was opened from a group invitation (…?start=YYYY-MM-DD). */
+function InviteBanner({ list, planStart }: { list: ReadingList; planStart?: string }) {
+  const [params, setParams] = useSearchParams()
+  const start = parseStart(params.get('start'))
+  if (!start || start === planStart) return null
+  const dismiss = () => setParams({}, { replace: true })
+  const unit = list.pace === 'daily' ? 'day' : 'week'
+
+  return (
+    <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-gold/50 bg-gold-soft/50 p-5 sm:flex-row sm:items-center print:hidden">
+      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold text-white dark:text-paper">
+        <Users className="size-5" />
+      </span>
+      <div className="flex-1">
+        <p className="eyebrow">You are invited to read together</p>
+        <p className="mt-1 text-sm">
+          Your group begins on <strong>{longDate(start)}</strong>, one section a {unit}.{' '}
+          {planStart
+            ? `You already follow this list from ${longDate(planStart, false)}; switch to the group's date?`
+            : 'Join the plan to see where the group is up to each ' + unit + '.'}
+        </p>
+      </div>
+      <span className="flex gap-2">
+        <button
+          className="btn-primary py-1.5"
+          onClick={() => {
+            startPlan(list.id, start)
+            dismiss()
+          }}
+        >
+          {planStart ? 'Use this date' : 'Join the plan'}
+        </button>
+        <button className="btn py-1.5 text-muted hover:text-ink" onClick={dismiss}>
+          Not now
+        </button>
+      </span>
     </div>
   )
 }

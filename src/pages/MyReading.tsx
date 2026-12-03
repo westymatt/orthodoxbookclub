@@ -195,7 +195,7 @@ function BackupSection() {
           <button
             className="btn-primary mt-4"
             onClick={() =>
-              downloadText(`early-fathers-backup-${today()}.json`, JSON.stringify(createBackup(), null, 2), 'application/json')
+              downloadText(`orthodox-book-club-backup-${today()}.json`, JSON.stringify(createBackup(), null, 2), 'application/json')
             }
           >
             <Download className="size-4" /> Download backup

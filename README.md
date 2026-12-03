@@ -1,7 +1,9 @@
-# The Early Fathers
+# Orthodox Book Club
 
-A static React site for catechumens: a library of writings by the Holy Fathers (as PDFs) plus
-reading lists of chosen chapters. All content is driven by JSON files. There is no backend and no
+**[orthodoxbookclub.org](https://orthodoxbookclub.org)**: reading the Holy Fathers together.
+
+A static React site for catechumens, parish study groups and households: a library of writings by
+the Holy Fathers (as PDFs) plus reading lists of chosen chapters. All content is driven by JSON files. There is no backend and no
 database. Reading progress, personal notes and preferences are saved in the visitor's browser (localStorage).
 
 ## Features
@@ -13,6 +15,10 @@ database. Reading progress, personal notes and preferences are saved in the visi
   and the Church and her Tradition.
 - **Reading plans:** start a list on a date and the site shows which week (or day) you are in,
   whether you are on track, and today's reading on the home page.
+- **Read together:** a guide to starting a book club (`/#/together`), with an order for meetings and
+  tips for leaders. An invitation is just a list link with a start date
+  (`/#/lists/essentials?start=2026-12-06`); whoever opens it can join the same plan. There are no
+  accounts: each member's progress stays in their own browser.
 - **A reader** with two views:
   - **Pages:** the chosen pages of the PDF, each rendered as it scrolls into view, with zoom. It says
     where to begin and stop when a chapter starts or ends partway down a page.
@@ -25,7 +31,7 @@ database. Reading progress, personal notes and preferences are saved in the visi
   reading, and a private notes box for each reading.
 - **Full-text search** across every work (`/` from anywhere), with phrase search in quotes. Each
   result opens the reader at the matching passage, highlighted.
-- **A glossary** of terms catechumens meet (Theotokos, Logos, Holy Tradition…). Terms in reading notes
+- **A glossary** of terms readers meet (Theotokos, Logos, Holy Tradition…). Terms in reading notes
   are underlined and open a short definition.
 - **My reading:** lists in progress, recently finished readings, all your notes (export to Markdown),
   and a backup file to move your progress to another device.
@@ -56,6 +62,11 @@ git-ignored.
 `npm run build`, then upload the `dist/` folder to any static host (GitHub Pages, Netlify,
 Cloudflare Pages, S3, an nginx folder…). The build uses relative paths and hash URLs
 (`/#/lists/essentials`), so it works from any sub-path with no rewrite rules.
+
+The live site is deployed by `.github/workflows/deploy.yml`: every push to `main` runs the tests,
+builds, and publishes to GitHub Pages at the custom domain `orthodoxbookclub.org` (set in the repo's
+Settings → Pages). The social-preview image (`public/og-image.png`) and the meta tags in `index.html`
+use that address.
 
 ## Project layout
 
@@ -91,7 +102,7 @@ JSON on a deployed site without rebuilding.
 
 ```json
 {
-  "site": { "title": "The Early Fathers", "tagline": "…", "description": "…" },
+  "site": { "title": "Orthodox Book Club", "tagline": "…", "description": "…", "url": "https://orthodoxbookclub.org" },
   "prayer": { "title": "Prayer before reading", "text": "Illumine our hearts, O Master…" },
   "fathers": "fathers.json",
   "glossary": "glossary.json",

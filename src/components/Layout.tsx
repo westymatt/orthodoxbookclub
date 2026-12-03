@@ -3,12 +3,13 @@ import { useEffect } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { useLibrary } from '../data/context'
 import { toggleTheme, usePreferences, useTheme } from '../lib/preferences'
-import { OrthodoxCross } from './OrthodoxCross'
+import { BookClubMark, OrthodoxCross } from './OrthodoxCross'
 
 const NAV = [
-  { to: '/lists', label: 'Reading Lists' },
-  { to: '/library', label: 'Library' },
-  { to: '/glossary', label: 'Glossary' },
+  { to: '/lists', label: 'Reading Lists', short: 'Lists' },
+  { to: '/library', label: 'Library', short: 'Library' },
+  { to: '/glossary', label: 'Glossary', short: 'Glossary' },
+  { to: '/together', label: 'Read Together', short: 'Together' },
 ]
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -59,12 +60,9 @@ export function Layout() {
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
             <Link to="/" className="flex items-center gap-3" aria-label={`${site.title}, home`}>
               <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#8a2633] to-[#561520] shadow-sm ring-1 ring-[#d7b46a]/40">
-                <OrthodoxCross className="h-7 text-[#ecd196]" />
+                <BookClubMark className="h-7 text-[#ecd196]" />
               </span>
-              <span className="leading-none">
-                <span className="block font-display text-xl font-semibold tracking-tight">{site.title}</span>
-                <span className="hidden text-[11px] tracking-wide text-muted lg:block">{site.tagline}</span>
-              </span>
+              <Wordmark />
             </Link>
             <nav className="ml-auto flex items-center gap-1 text-sm" aria-label="Main">
               {NAV.map((n) => (
@@ -92,7 +90,7 @@ export function Layout() {
           <nav className="flex justify-center gap-1 border-t border-line/60 py-1.5 text-sm md:hidden" aria-label="Main">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={navClass}>
-                {n.label}
+                {n.short}
               </NavLink>
             ))}
           </nav>
@@ -109,15 +107,30 @@ export function Layout() {
   )
 }
 
+/** "ORTHODOX" set small above "Book Club": the site's name as a two-line lockup. */
+function Wordmark() {
+  const { site } = useLibrary()
+  const [first, ...rest] = site.title.split(' ')
+  if (!rest.length) return <span className="font-display text-xl font-semibold tracking-tight">{site.title}</span>
+  return (
+    <span className="leading-none">
+      <span className="block text-[10px] font-semibold tracking-[0.32em] text-gold uppercase">{first}</span>
+      <span className="mt-0.5 block font-display text-[1.6rem] leading-none font-semibold tracking-tight">
+        {rest.join(' ')}
+      </span>
+    </span>
+  )
+}
+
 function Footer() {
   const { site } = useLibrary()
   return (
     <footer className="mt-28 border-t border-line bg-surface/50 print:hidden">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 text-sm sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <OrthodoxCross className="h-6 text-gold" />
-            <span className="font-display text-xl font-semibold">{site.title}</span>
+          <div className="flex items-center gap-3">
+            <BookClubMark className="h-9 text-gold" />
+            <Wordmark />
           </div>
           <p className="mt-4 max-w-sm font-serif text-base leading-relaxed text-muted italic">
             “Through the prayers of our holy Fathers, Lord Jesus Christ our God, have mercy on us and save us.”
@@ -146,6 +159,15 @@ function Footer() {
             </Link>
             .
           </p>
+        </div>
+      </div>
+      <div className="border-t border-line/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-xs text-muted">
+          <p className="flex items-center gap-2">
+            <OrthodoxCross className="h-3.5 text-gold" />
+            {site.url ? new URL(site.url).host : site.title} · {site.tagline}
+          </p>
+          <p>Free to read, with no accounts and no tracking.</p>
         </div>
       </div>
     </footer>

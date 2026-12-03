@@ -1,8 +1,8 @@
-import { ArrowRight, BookMarked, BookOpenText, CalendarDays, Languages, ListChecks, MessageCircleQuestion, Search } from 'lucide-react'
+import { ArrowRight, BookMarked, BookOpenText, CalendarDays, Languages, ListChecks, Search, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ReadingListCard, WorkCard } from '../components/Cards'
-import { CrossEmblem } from '../components/OrthodoxCross'
+import { BookClubMark, CrossEmblem } from '../components/OrthodoxCross'
 import { Ornament, PageTitle, SectionHeading } from '../components/ui'
 import { useLibrary } from '../data/context'
 import { readerHref } from '../lib/format'
@@ -21,9 +21,9 @@ const STEPS = [
     text: 'Open a reading to see just those pages of the text, with a short introduction.',
   },
   {
-    icon: MessageCircleQuestion,
-    title: 'Reflect and discuss',
-    text: 'Write down your thoughts on the questions, and bring them to your catechist.',
+    icon: Users,
+    title: 'Gather and discuss',
+    text: 'Meet with your group, catechist or priest, and talk through the questions together.',
   },
 ]
 
@@ -43,17 +43,17 @@ export function Home() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="eyebrow">{lib.site.tagline}</p>
+            <p className="eyebrow">For catechumens, parish groups and households</p>
             <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-7xl">
-              Learn the faith from the <span className="text-wine italic">Holy Fathers</span>
+              Read the <span className="text-wine italic">Holy Fathers</span>, together
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">{lib.site.description}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to={first ? `/lists/${first.id}` : '/lists'} className="btn-primary px-6 py-3 text-base">
                 Begin reading <ArrowRight className="size-4" />
               </Link>
-              <Link to="/library" className="btn-ghost px-6 py-3 text-base">
-                Browse the library
+              <Link to="/together" className="btn-ghost px-6 py-3 text-base">
+                <Users className="size-4" /> Start a book club
               </Link>
             </div>
           </div>
@@ -90,6 +90,8 @@ export function Home() {
             ))}
           </div>
         </section>
+
+        <ReadTogether />
 
         <section className="mt-16 grid gap-4 sm:grid-cols-2">
           <ToolLink
@@ -241,6 +243,36 @@ function PlanToday() {
           <ArrowRight className="ml-auto size-5 shrink-0 text-wine transition group-hover:translate-x-1" />
         </Link>
       ))}
+    </section>
+  )
+}
+
+/** The book club itself: an invitation to read with others. */
+function ReadTogether() {
+  return (
+    <section className="relative mt-20 overflow-hidden rounded-3xl bg-gradient-to-br from-[#7c1f2c] to-[#3a0c13] px-6 py-10 text-[#f6ead0] shadow-xl sm:px-12 sm:py-14">
+      <BookClubMark className="pointer-events-none absolute -right-10 -bottom-12 h-72 text-[#e6c987]/10" />
+      <div className="relative max-w-2xl">
+        <p className="text-xs font-semibold tracking-[0.2em] text-[#e6c987] uppercase">Read together</p>
+        <h2 className="mt-3 font-display text-4xl leading-tight font-semibold text-balance sm:text-5xl">
+          A book club for your parish, class or household
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-pretty opacity-85">
+          Choose a list and a day to begin, and send one link. Everyone follows the same plan week by week, prints
+          the same handout of questions, and comes ready to talk. No sign-ups, nothing to install.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            to="/together"
+            className="btn bg-[#ecd196] px-6 py-3 text-base font-medium text-[#3a0c13] hover:bg-[#f6e6bd]"
+          >
+            Start a book club <ArrowRight className="size-4" />
+          </Link>
+          <Link to="/lists" className="btn px-6 py-3 text-base text-[#f6ead0] ring-1 ring-[#e6c987]/40 hover:bg-white/10">
+            See the reading lists
+          </Link>
+        </div>
+      </div>
     </section>
   )
 }

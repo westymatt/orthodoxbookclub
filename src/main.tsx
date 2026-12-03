@@ -41,6 +41,7 @@ const router = createHashRouter([
       { path: 'search', lazy: async () => ({ Component: (await import('./pages/Search')).Search }) },
       { path: 'glossary', lazy: async () => ({ Component: (await import('./pages/Glossary')).Glossary }) },
       { path: 'me', lazy: async () => ({ Component: (await import('./pages/MyReading')).MyReading }) },
+      { path: 'together', lazy: async () => ({ Component: (await import('./pages/Together')).Together }) },
       { path: 'about', element: <About /> },
       { path: '*', element: <NotFound /> },
     ],

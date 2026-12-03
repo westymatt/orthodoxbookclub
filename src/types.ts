@@ -4,6 +4,8 @@ export interface SiteInfo {
   title: string
   tagline: string
   description: string
+  /** The site's public address, e.g. "https://orthodoxbookclub.org". Shown in the footer and on handouts. */
+  url?: string
 }
 
 export interface Prayer {
