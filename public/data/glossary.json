@@ -1,0 +1,259 @@
+[
+  {
+    "id": "catechumen",
+    "term": "Catechumen",
+    "aliases": [
+      "catechumens"
+    ],
+    "definition": "One who is being instructed in the faith in preparation for Holy Baptism. From the Greek katēcheō, \"to instruct by word of mouth.\" In the Divine Liturgy the Church prays for the catechumens by name.",
+    "related": [
+      "catechesis",
+      "baptism"
+    ]
+  },
+  {
+    "id": "catechesis",
+    "term": "Catechesis",
+    "aliases": [
+      "catechism",
+      "catechist"
+    ],
+    "definition": "Instruction in the faith given before (and after) Baptism. A catechist is the one who teaches."
+  },
+  {
+    "id": "baptism",
+    "term": "Holy Baptism",
+    "aliases": [
+      "Baptism",
+      "baptized",
+      "baptizing"
+    ],
+    "definition": "The Mystery (sacrament) by which we are buried with Christ and raised with Him to new life, washed of sin and joined to His Body, the Church. In the Orthodox Church it is done by threefold immersion in the name of the Father, the Son and the Holy Spirit, and is followed at once by Chrismation.",
+    "related": [
+      "chrismation",
+      "mystery"
+    ]
+  },
+  {
+    "id": "chrismation",
+    "term": "Chrismation",
+    "aliases": [
+      "chrism"
+    ],
+    "definition": "The Mystery in which the newly baptized are anointed with holy chrism (myrrh), with the words \"The seal of the gift of the Holy Spirit.\"",
+    "related": [
+      "baptism"
+    ]
+  },
+  {
+    "id": "mystery",
+    "term": "Mystery",
+    "aliases": [
+      "Mysteries",
+      "sacrament",
+      "sacraments"
+    ],
+    "definition": "The Orthodox word for what in the West are often called sacraments: Baptism, Chrismation, the Eucharist and the others, in which God acts through visible means to give His grace."
+  },
+  {
+    "id": "fathers",
+    "term": "Holy Fathers",
+    "aliases": [
+      "Church Fathers",
+      "Fathers"
+    ],
+    "definition": "The saints, mostly bishops and monks of the early centuries, whose teaching the Church recognizes as a faithful witness to the Apostolic faith."
+  },
+  {
+    "id": "word",
+    "term": "Logos (the Word)",
+    "aliases": [
+      "Word",
+      "Logos"
+    ],
+    "definition": "The Son of God, the second Person of the Holy Trinity, through whom all things were made (John 1:1–3). The Word became flesh in the Incarnation.",
+    "related": [
+      "incarnation",
+      "trinity"
+    ]
+  },
+  {
+    "id": "incarnation",
+    "term": "Incarnation",
+    "definition": "The Son of God becoming man (literally \"enfleshment\"): taking flesh of the Virgin Mary and being born as Jesus Christ, truly God and truly man.",
+    "related": [
+      "word",
+      "theotokos"
+    ],
+    "aliases": [
+      "incarnation"
+    ]
+  },
+  {
+    "id": "theotokos",
+    "term": "Theotokos",
+    "definition": "\"Birth-giver of God\": the Virgin Mary, so called because the One born of her is God the Word in the flesh. The title was affirmed at the Third Ecumenical Council (Ephesus, 431)."
+  },
+  {
+    "id": "trinity",
+    "term": "Holy Trinity",
+    "aliases": [
+      "Trinity",
+      "trinity"
+    ],
+    "definition": "The one God in three Persons: the Father, the Son and the Holy Spirit, one in essence and undivided.",
+    "related": [
+      "consubstantial"
+    ]
+  },
+  {
+    "id": "consubstantial",
+    "term": "Of one essence",
+    "aliases": [
+      "consubstantial",
+      "homoousios"
+    ],
+    "definition": "Greek homoousios. The Creed confesses that the Son is \"of one essence with the Father\": fully God, as the Father is. The term was defended by St. Athanasius against the Arians.",
+    "related": [
+      "arianism",
+      "trinity"
+    ]
+  },
+  {
+    "id": "arianism",
+    "term": "Arianism",
+    "aliases": [
+      "Arians",
+      "Arian",
+      "Arius"
+    ],
+    "definition": "The teaching of Arius, a priest of Alexandria, that the Son of God is a creature who \"was not\" before He was made. It was condemned at the First Ecumenical Council (Nicaea, 325).",
+    "related": [
+      "heresy",
+      "ecumenical-council"
+    ]
+  },
+  {
+    "id": "heresy",
+    "term": "Heresy",
+    "aliases": [
+      "heresies",
+      "heretics",
+      "heresy"
+    ],
+    "definition": "A teaching that departs from the faith received from the Apostles, chosen in place of the Church's teaching (Greek hairesis, \"a choosing\").",
+    "related": [
+      "schism"
+    ]
+  },
+  {
+    "id": "schism",
+    "term": "Schism",
+    "aliases": [
+      "schismatics",
+      "schism"
+    ],
+    "definition": "A breaking of communion with the Church, often over discipline or authority rather than doctrine. St. Anthony refused communion with the Meletian schismatics of Egypt."
+  },
+  {
+    "id": "ecumenical-council",
+    "term": "Ecumenical Council",
+    "definition": "A council of bishops from the whole Church whose teaching the Church has received as authoritative. The First (Nicaea, 325) and Second (Constantinople, 381) gave us the Creed."
+  },
+  {
+    "id": "tradition",
+    "term": "Holy Tradition",
+    "aliases": [
+      "Tradition",
+      "tradition",
+      "unwritten tradition"
+    ],
+    "definition": "The faith and life handed down from the Apostles in the Church, written (the Holy Scriptures) and unwritten (worship, practice, the teaching of the Fathers). St. Basil defends it in On the Holy Spirit, chapter XXVII."
+  },
+  {
+    "id": "doxology",
+    "term": "Doxology",
+    "definition": "A hymn or phrase giving glory to God, such as \"Glory to the Father, and to the Son, and to the Holy Spirit.\" St. Basil's On the Holy Spirit defends the doxology \"with the Son, together with the Holy Spirit.\"",
+    "aliases": [
+      "doxology"
+    ]
+  },
+  {
+    "id": "theosis",
+    "term": "Theosis",
+    "aliases": [
+      "deification",
+      "theosis"
+    ],
+    "definition": "Union with God by grace, the goal of the Christian life. St. Athanasius: \"He, indeed, assumed humanity that we might become God.\""
+  },
+  {
+    "id": "corruption",
+    "term": "Corruption",
+    "definition": "In St. Athanasius, the decay and dissolution toward non-being that came upon mankind after turning away from God, of which bodily death is the sign.",
+    "related": [
+      "incarnation"
+    ],
+    "aliases": [
+      "corruption"
+    ]
+  },
+  {
+    "id": "asceticism",
+    "term": "Asceticism",
+    "aliases": [
+      "ascetic",
+      "ascesis",
+      "discipline",
+      "asceticism"
+    ],
+    "definition": "From the Greek askēsis, \"training\": the effort of prayer, fasting, vigilance and self-denial by which a Christian, with God's grace, struggles against the passions.",
+    "related": [
+      "passions",
+      "monasticism"
+    ]
+  },
+  {
+    "id": "passions",
+    "term": "Passions",
+    "definition": "Disordered desires and impulses (such as anger, gluttony, pride) that enslave the soul. The ascetic life aims at freedom from them.",
+    "aliases": [
+      "passions"
+    ]
+  },
+  {
+    "id": "monasticism",
+    "term": "Monasticism",
+    "aliases": [
+      "monk",
+      "monks",
+      "monastery",
+      "monasteries",
+      "monasticism"
+    ],
+    "definition": "The life of those who leave the world to devote themselves wholly to God in prayer, obedience and chastity. St. Anthony the Great is called the father of monks."
+  },
+  {
+    "id": "repentance",
+    "term": "Repentance",
+    "definition": "Greek metanoia, \"a change of mind\": turning from sin back to God. In the Church it is both a lifelong attitude and the Mystery of Confession.",
+    "aliases": [
+      "repentance"
+    ]
+  },
+  {
+    "id": "pascha",
+    "term": "Pascha",
+    "definition": "The feast of Christ's Resurrection (Easter), the \"Feast of feasts.\" From the Hebrew for Passover."
+  },
+  {
+    "id": "east",
+    "term": "Facing East",
+    "definition": "Orthodox Christians pray facing East, toward the rising sun, a symbol of Christ and of Paradise, \"planted in Eden in the East.\" St. Basil lists it among the unwritten traditions.",
+    "aliases": [
+      "turning to the East",
+      "turn to the East",
+      "facing east"
+    ]
+  }
+]

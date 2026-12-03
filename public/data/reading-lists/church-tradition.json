@@ -1,0 +1,78 @@
+{
+  "id": "church-tradition",
+  "title": "The Church and Her Tradition",
+  "subtitle": "Holding fast to what was handed down",
+  "description": "How the Fathers received, guarded and lived the faith of the Apostles: Scripture together with the unwritten Tradition, the witness of the Fathers before them, honour for the Church's order, and steadfastness against heresy and schism.",
+  "audience": "Catechumens & faithful",
+  "featured": false,
+  "level": "Intermediate",
+  "pace": "weekly",
+  "color": "gold",
+  "tags": ["Holy Tradition", "Church"],
+  "sections": [
+    {
+      "title": "Week 1 · Scripture and Tradition",
+      "scripture": ["2 Thessalonians 2:13–17"],
+      "readings": [
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "27",
+          "note": "Basil teaches that some of what the Church holds comes from written teaching and some was \"delivered to us in a mystery\" by the tradition of the Apostles, and that both have the same force.",
+          "questions": [
+            "What examples of unwritten tradition does Basil give?",
+            "What would be lost, according to Basil, if we rejected the unwritten customs?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 · The Faith of the Fathers",
+      "scripture": ["1 Corinthians 11:2", "Jude 3"],
+      "readings": [
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "29",
+          "note": "Basil shows that he did not invent his teaching: he names the Fathers before him who glorified the Spirit in the same words, and quotes St. Paul: \"Hold fast the traditions which ye have been taught.\""
+        }
+      ]
+    },
+    {
+      "title": "Week 3 · Honouring the Church's Order",
+      "scripture": ["Hebrews 13:7–8, 17"],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "67",
+          "note": "Though he was a great saint, Anthony kept the rule of the Church, bowed his head to bishops and presbyters, and wished all the clergy to be honoured above himself.",
+          "questions": [
+            "Why might Athanasius have wanted monks to read about Anthony's humility toward the clergy?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 · Guarding the Faith",
+      "scripture": ["Galatians 1:6–9", "1 Timothy 6:20–21"],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "68",
+          "note": "Anthony would not hold communion with schismatics or heretics, counselling them only to return to the faith."
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "69",
+          "note": "Anthony comes down from the mountain to Alexandria to denounce the Arians, teaching that the Son of God is not a created being but the eternal Word of the Father.",
+          "questions": [
+            "How does Anthony's teaching here match what we confess in the Creed?"
+          ]
+        },
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "30",
+          "note": "Basil laments the troubled state of the Churches in his day, torn by heresy and strife."
+        }
+      ]
+    }
+  ]
+}

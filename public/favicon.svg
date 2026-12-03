@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a2633"/>
+      <stop offset="1" stop-color="#561520"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#g)"/>
+  <!-- three-bar Orthodox cross; the footrest rises on the viewer's left -->
+  <svg x="6" y="2.5" width="20" height="27" viewBox="0 0 100 140" fill="#ecd196">
+    <rect x="41.5" y="6" width="17" height="128" rx="3"/>
+    <rect x="31" y="16.8" width="38" height="14.5" rx="3"/>
+    <rect x="6" y="43.5" width="88" height="17" rx="3"/>
+    <rect x="26" y="96.8" width="48" height="14.5" rx="3" transform="rotate(17 50 104)"/>
+  </svg>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "site": {
+    "title": "The Early Fathers",
+    "tagline": "A catechetical library of the Holy Fathers",
+    "description": "Read the Fathers of the Church in selected chapters, gathered into reading lists for catechumens and all who wish to grow in the Orthodox faith."
+  },
+  "prayer": {
+    "title": "Prayer before reading",
+    "text": "Illumine our hearts, O Master who lovest mankind, with the pure light of Thy divine knowledge. Open the eyes of our mind to the understanding of Thy gospel teachings. Implant also in us the fear of Thy blessed commandments, that trampling down all carnal desires, we may enter upon a spiritual manner of living, both thinking and doing such things as are well-pleasing unto Thee. For Thou art the illumination of our souls and bodies, O Christ our God, and unto Thee we ascribe glory, together with Thy Father, who is from everlasting, and Thine all-holy, good, and life-creating Spirit, now and ever, and unto ages of ages. Amen."
+  },
+  "fathers": "fathers.json",
+  "glossary": "glossary.json",
+  "works": [
+    "works/on-the-incarnation.json",
+    "works/on-the-holy-spirit.json",
+    "works/life-of-anthony.json"
+  ],
+  "readingLists": [
+    "reading-lists/essentials.json",
+    "reading-lists/baptism.json",
+    "reading-lists/seven-days.json",
+    "reading-lists/incarnation.json",
+    "reading-lists/spiritual-life.json",
+    "reading-lists/holy-trinity.json",
+    "reading-lists/church-tradition.json"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "on-the-holy-spirit",
+  "title": "On the Holy Spirit",
+  "originalTitle": "De Spiritu Sancto",
+  "author": "basil",
+  "translator": "Rev. Blomfield Jackson",
+  "edition": "Roman Roads Media e-text, 2015 (abridged)",
+  "date": "c. 375",
+  "pdf": "pdfs/OnTheHolySpiritV2-0.pdf",
+  "pageCount": 35,
+  "wordsPerPage": 405,
+  "color": "green",
+  "tags": [
+    "Holy Trinity",
+    "Holy Spirit",
+    "Holy Tradition",
+    "Liturgy"
+  ],
+  "summary": "Addressed to St. Amphilochius of Iconium, St. Basil defends the doxology \"Glory to the Father with the Son, together with the Holy Spirit,\" showing that the Spirit is to be worshipped and glorified with the Father and the Son. This edition contains selected chapters (I–VII and XXVII–XXX), including Basil's celebrated witness to the unwritten Tradition of the Church.",
+  "chapters": [
+    {"id": "1", "label": "Chapter I", "title": "Prefatory remarks on the need of exact investigation of the most minute portions of theology", "sections": "§§1–3", "startPage": 4, "endPage": 6},
+    {"id": "2", "label": "Chapter II", "title": "The origin of the heretics' close observation of syllables", "sections": "§4", "startPage": 6, "endPage": 7},
+    {"id": "3", "label": "Chapter III", "title": "The systematic discussion of syllables is derived from heathen philosophy", "sections": "§5", "startPage": 7, "endPage": 9},
+    {"id": "4", "label": "Chapter IV", "title": "That there is no distinction in the scriptural use of these syllables", "sections": "§6", "startPage": 9, "endPage": 10},
+    {"id": "5", "label": "Chapter V", "title": "That \"through whom\" is said also of the Father, and \"of whom\" of the Son and of the Spirit", "sections": "§§7–12", "startPage": 10, "endPage": 14},
+    {"id": "6", "label": "Chapter VI", "title": "Against those who assert that the Son is not with the Father, but after the Father; concerning the equal glory", "sections": "§§13–15", "startPage": 14, "endPage": 18},
+    {"id": "7", "label": "Chapter VII", "title": "Against those who assert that it is not proper for \"with whom\" to be said of the Son", "sections": "§16", "startPage": 18, "endPage": 19},
+    {"id": "27", "label": "Chapter XXVII", "title": "Of the origin of the word \"with\"; concerning the unwritten laws of the Church", "sections": "§§65–68", "startPage": 19, "endPage": 23},
+    {"id": "28", "label": "Chapter XXVIII", "title": "That Scripture speaks of men reigning together with Christ, yet our opponents deny this to the Spirit", "sections": "§§69–70", "startPage": 23, "endPage": 25},
+    {"id": "29", "label": "Chapter XXIX", "title": "Illustrious men in the Church who in their writings have used the word \"with\"", "sections": "§§71–75", "startPage": 25, "endPage": 31},
+    {"id": "30", "label": "Chapter XXX", "title": "Exposition of the present state of the Churches", "sections": "§§76–79", "startPage": 31, "endPage": 35}
+  ]
+}

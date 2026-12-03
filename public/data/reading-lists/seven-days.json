@@ -1,0 +1,70 @@
+{
+  "id": "seven-days",
+  "title": "Seven Days with St. Anthony",
+  "subtitle": "A short daily reading for one week",
+  "description": "One short reading a day from the Life of St. Anthony the Great, each paired with a passage of Scripture. A gentle way to begin reading the Fathers, or to keep a week of Great Lent.",
+  "audience": "Everyone",
+  "featured": true,
+  "level": "Introductory",
+  "pace": "daily",
+  "color": "purple",
+  "tags": ["Prayer", "Great Lent"],
+  "sections": [
+    {
+      "title": "Day 1 · The Call",
+      "scripture": ["Matthew 19:16–22"],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "1-2",
+          "questions": ["When has a passage of Scripture seemed to be spoken directly to you?"]
+        }
+      ]
+    },
+    {
+      "title": "Day 2 · Learning from the Saints",
+      "scripture": ["Matthew 6:25–34"],
+      "readings": [{ "work": "life-of-anthony", "chapter": "3-4" }]
+    },
+    {
+      "title": "Day 3 · Temptation",
+      "scripture": ["James 1:12–15"],
+      "readings": [{ "work": "life-of-anthony", "chapter": "5-6" }]
+    },
+    {
+      "title": "Day 4 · Not Alone",
+      "scripture": ["Psalm 27 (26)"],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "8-10",
+          "note": "Beaten by demons in the tombs, Anthony sings from the Psalms: \"Though a camp be set against me, my heart shall not be afraid.\""
+        }
+      ]
+    },
+    {
+      "title": "Day 5 · Beginning Again Each Day",
+      "scripture": ["Philippians 3:12–14"],
+      "readings": [{ "work": "life-of-anthony", "chapter": "16-20" }]
+    },
+    {
+      "title": "Day 6 · Counsel for All",
+      "scripture": ["1 Thessalonians 5:14–22"],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "55-56",
+          "note": "\"Believe in the Lord and love Him… Pray continually; avoid vainglory; sing psalms before sleep and on awaking.\""
+        }
+      ]
+    },
+    {
+      "title": "Day 7 · A Holy End",
+      "scripture": ["2 Timothy 4:6–8"],
+      "readings": [
+        { "work": "life-of-anthony", "chapter": "91" },
+        { "work": "life-of-anthony", "chapter": "92" }
+      ]
+    }
+  ]
+}

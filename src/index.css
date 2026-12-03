@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette: parchment, ink, oxblood and gold, in light and dark. */
+:root {
+  --paper: #f8f3e9;
+  --surface: #fffdf8;
+  --surface-2: #f2ebdd;
+  --ink: #2a211c;
+  --muted: #6e6056;
+  --line: #e6dccb;
+  --wine: #7a1f2b;
+  --wine-soft: #f3e3e3;
+  --gold: #a67c25;
+  --gold-soft: #f6ecd4;
+  --page-shadow: 0 1px 2px rgb(60 40 20 / 0.08), 0 12px 32px -12px rgb(60 40 20 / 0.25);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #15110e;
+  --surface: #1e1915;
+  --surface-2: #29221c;
+  --ink: #efe6d8;
+  --muted: #a7998a;
+  --line: #3a3029;
+  --wine: #d06a78;
+  --wine-soft: #3a1d22;
+  --gold: #dcb466;
+  --gold-soft: #3a2f1a;
+  --page-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-wine: var(--wine);
+  --color-wine-soft: var(--wine-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'EB Garamond Variable', Georgia, serif;
+  --font-serif: 'EB Garamond Variable', Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply font-sans min-h-dvh;
+    /* a faint paper grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--gold-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply btn bg-wine text-white hover:brightness-110 dark:text-paper;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-surface text-ink hover:bg-surface-2;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold;
+}
+/* PDF pages: keep the page itself paper-white, and dim it slightly in dark mode. */
+.pdf-page canvas {
+  border-radius: 6px;
+}
+.dark .pdf-page canvas {
+  filter: brightness(0.88) sepia(0.08);
+}
+.pdf-page {
+  box-shadow: var(--page-shadow);
+  border-radius: 6px;
+  background: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printed reading lists become a handout for catechism class. */
+@page {
+  margin: 16mm 18mm;
+}
+@media print {
+  :root,
+  .dark {
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #1a1410;
+    --muted: #5b4f46;
+    --gold: #8a6420;
+    --line: #d9d0c2;
+    background: #fff;
+  }
+  body {
+    background-image: none;
+  }
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ---------- reading features ---------- */
+
+/* Search matches in the PDF's (invisible) text layer. */
+.pdf-page .textLayer mark {
+  background: rgb(214 170 70 / 0.45);
+  color: transparent;
+  border-radius: 2px;
+  padding: 0;
+}
+
+/* Glossary definitions: anchored under the word where CSS anchor positioning
+   is supported (the popover's invoker is its implicit anchor), centred otherwise. */
+.glossary-pop {
+  margin: auto;
+}
+.glossary-pop::backdrop {
+  background: transparent;
+}
+@supports (position-area: bottom) {
+  .glossary-pop {
+    inset: auto;
+    margin: 8px 0;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+.reading-text ::selection {
+  background: color-mix(in oklab, var(--gold) 30%, transparent);
+}

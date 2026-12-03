@@ -1,0 +1,31 @@
+{
+  "id": "on-the-incarnation",
+  "title": "On the Incarnation",
+  "originalTitle": "De Incarnatione Verbi Dei",
+  "author": "athanasius",
+  "translator": "A Religious of C.S.M.V.",
+  "edition": "E-text from the Internet Medieval Sourcebook (Paul Halsall), 1998",
+  "date": "c. 318",
+  "pdf": "pdfs/incarnation_athanasius.pdf",
+  "pageCount": 44,
+  "wordsPerPage": 570,
+  "color": "gold",
+  "tags": [
+    "Christology",
+    "Salvation",
+    "Creation",
+    "Resurrection"
+  ],
+  "summary": "Written as a young man to his friend Macarius, St. Athanasius explains why the Word of God became man: to restore the image of God in humanity, to overcome death by His death and Resurrection, and to renew the knowledge of the Father in a world fallen into corruption.",
+  "chapters": [
+    {"id": "1", "label": "Chapter I", "title": "Creation and the Fall", "sections": "§§1–5", "startPage": 3, "endPage": 6},
+    {"id": "2", "label": "Chapter II", "title": "The Divine Dilemma and Its Solution in the Incarnation", "sections": "§§6–10", "startPage": 7, "endPage": 9},
+    {"id": "3", "label": "Chapter III", "title": "The Divine Dilemma and Its Solution in the Incarnation (continued)", "sections": "§§11–18", "startPage": 10, "endPage": 15},
+    {"id": "4", "label": "Chapter IV", "title": "The Death of Christ", "sections": "§§19–25", "startPage": 16, "endPage": 20},
+    {"id": "5", "label": "Chapter V", "title": "The Resurrection", "sections": "§§26–32", "startPage": 21, "endPage": 24},
+    {"id": "6", "label": "Chapter VI", "title": "Refutation of the Jews", "sections": "§§33–40", "startPage": 25, "endPage": 31},
+    {"id": "7", "label": "Chapter VII", "title": "Refutation of the Gentiles", "sections": "§§41–45", "startPage": 32, "endPage": 35},
+    {"id": "8", "label": "Chapter VIII", "title": "Refutation of the Gentiles (continued)", "sections": "§§46–55", "startPage": 36, "endPage": 41},
+    {"id": "9", "label": "Chapter IX", "title": "Conclusion", "sections": "§§56–57", "startPage": 42, "endPage": 42}
+  ]
+}

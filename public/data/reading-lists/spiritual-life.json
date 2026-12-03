@@ -1,0 +1,97 @@
+{
+  "id": "spiritual-life",
+  "title": "The Spiritual Struggle",
+  "subtitle": "Prayer, watchfulness and spiritual warfare with St. Anthony",
+  "description": "Selections from the Life of St. Anthony the Great on beginning the Christian life, perseverance, and resisting the temptations of the enemy. Best read slowly, with prayer, and discussed with your priest or spiritual father.",
+  "audience": "Catechumens & faithful",
+  "featured": false,
+  "level": "Intermediate",
+  "pace": "weekly",
+  "color": "purple",
+  "tags": [
+    "Prayer",
+    "Spiritual warfare"
+  ],
+  "sections": [
+    {
+      "title": "Beginning",
+      "scripture": [
+        "Matthew 19:16–26"
+      ],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "prologue"
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "1-2"
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "3-4"
+        }
+      ]
+    },
+    {
+      "title": "Struggle",
+      "scripture": [
+        "Ephesians 6:10–18"
+      ],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "5-6",
+          "note": "The temptations come first as thoughts: memories of wealth, worry for family, the \"difficulty of virtue.\""
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "8-10",
+          "note": "\"Where were thou? Why did you not appear at the beginning to make my pains to cease?\" — \"Antony, I was here, but I waited to see your fight.\""
+        }
+      ]
+    },
+    {
+      "title": "Anthony's Teaching to the Monks",
+      "scripture": [
+        "1 Peter 5:6–11"
+      ],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "16-20"
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "21-34"
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "35-43",
+          "note": "How to tell a vision from God from a deception of the enemy: fear that gives way to joy and peace, or confusion and disorder."
+        }
+      ]
+    },
+    {
+      "title": "Fruit",
+      "scripture": [
+        "Galatians 5:22–25"
+      ],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "55-56"
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "83-84",
+          "note": "All healing comes from Christ; the saint only prays."
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "92"
+        }
+      ]
+    }
+  ]
+}

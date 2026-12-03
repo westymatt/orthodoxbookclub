@@ -1,0 +1,58 @@
+{
+  "id": "holy-trinity",
+  "title": "The Holy Trinity",
+  "subtitle": "One God: Father, Son and Holy Spirit",
+  "description": "The Fathers of the fourth century defended the faith confessed in the Creed: the Son is of one essence with the Father, and the Holy Spirit is worshipped and glorified together with the Father and the Son.",
+  "audience": "Catechumens",
+  "featured": false,
+  "level": "Introductory",
+  "pace": "weekly",
+  "color": "green",
+  "tags": [
+    "Holy Trinity",
+    "Creed"
+  ],
+  "sections": [
+    {
+      "title": "The Word of God",
+      "scripture": [
+        "John 1:1–14"
+      ],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "1",
+          "note": "Through the Word all things were made."
+        }
+      ]
+    },
+    {
+      "title": "Glory to the Father, and to the Son, and to the Holy Spirit",
+      "scripture": [
+        "Matthew 28:16–20",
+        "John 14:15–26"
+      ],
+      "readings": [
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "1",
+          "note": "Why every word we use about God matters."
+        },
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "6",
+          "note": "The Son is not \"after\" the Father but with Him, sharing His glory."
+        },
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "27"
+        },
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "29",
+          "note": "Basil shows that he received this faith from the Fathers before him."
+        }
+      ]
+    }
+  ]
+}

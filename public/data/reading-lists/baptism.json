@@ -1,0 +1,96 @@
+{
+  "id": "baptism",
+  "title": "Preparing for Holy Baptism",
+  "subtitle": "Dying and rising with Christ",
+  "description": "Five weeks of reading for those approaching Holy Baptism and Chrismation. The Fathers explain what happens in the Mystery: we are made in God's image, buried with Christ in His death, raised with Him in His Resurrection, sealed with the gift of the Holy Spirit, and set on the path of the Christian struggle. Read alongside the Scriptures appointed for the service of Baptism.",
+  "audience": "Catechumens",
+  "featured": true,
+  "level": "Introductory",
+  "pace": "weekly",
+  "color": "blue",
+  "tags": ["Baptism", "Sacraments"],
+  "sections": [
+    {
+      "title": "Week 1 · Made in the Image of God",
+      "description": "Baptism restores what was lost: the image of God in us, darkened by sin.",
+      "scripture": ["Genesis 1:26–31", "Genesis 3"],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "1",
+          "note": "Athanasius describes the grace given to man at creation, a share in the Word Himself, and how man fell into corruption by turning away from God.",
+          "questions": [
+            "What was the \"grace\" that God gave to mankind at creation?",
+            "What does Athanasius mean by \"corruption\"?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 · Buried with Christ",
+      "description": "\"As many of you as have been baptized into Christ have put on Christ.\"",
+      "scripture": ["Romans 6:3–11"],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "4",
+          "note": "In Baptism we are buried with Christ in His death (Romans 6, the Epistle read at every Baptism). Here Athanasius explains why the Lord died, and why death could not hold Him.",
+          "questions": [
+            "Why does Athanasius say that the Lord's death was \"for all\"?",
+            "How does St. Paul connect Christ's death with our Baptism in Romans 6?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 · Risen with Christ",
+      "scripture": ["Colossians 2:8–15", "Matthew 28:1–10"],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "5",
+          "note": "We rise from the font into new life because Christ first rose from the tomb. Athanasius points to the courage of Christians before death as proof that death has been overthrown.",
+          "questions": [
+            "What change does Athanasius see in Christians who once feared death?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 · The Mysteries Handed Down",
+      "description": "Much of the service of Baptism comes to us from the Apostles through the Church's unwritten Tradition.",
+      "scripture": ["Matthew 28:16–20"],
+      "readings": [
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "27",
+          "note": "St. Basil names the blessing of the baptismal water and the oil of chrism, the renunciation of Satan, baptizing three times, the sign of the cross and turning to the East. You will see each of these at your Baptism.",
+          "questions": [
+            "Which parts of the Baptism service does Basil mention?",
+            "Why does he say they come from \"unwritten teaching\"?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 · Beginning the Struggle",
+      "description": "The newly-illumined begin a lifelong struggle. St. Anthony shows what that looks like.",
+      "scripture": ["Ephesians 6:10–18"],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "1-2",
+          "note": "Anthony hears the Gospel read in church and takes it as spoken to him."
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "5-6",
+          "note": "The enemy's first temptations come as thoughts. Notice how Anthony answers them.",
+          "questions": [
+            "What thoughts did the devil use to tempt Anthony away from his resolve?"
+          ]
+        }
+      ]
+    }
+  ]
+}

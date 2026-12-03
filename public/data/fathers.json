@@ -1,0 +1,20 @@
+[
+  {
+    "id": "athanasius",
+    "name": "St. Athanasius the Great",
+    "shortName": "St. Athanasius",
+    "office": "Archbishop of Alexandria",
+    "lived": "c. 296–373",
+    "feastDays": ["January 18", "May 2"],
+    "bio": "As a young deacon he attended the First Ecumenical Council at Nicaea (325), and as Archbishop of Alexandria he defended the faith that the Son is of one essence with the Father, enduring five exiles for it. He is honoured as the \"Pillar of Orthodoxy.\""
+  },
+  {
+    "id": "basil",
+    "name": "St. Basil the Great",
+    "shortName": "St. Basil",
+    "office": "Archbishop of Caesarea in Cappadocia",
+    "lived": "c. 330–379",
+    "feastDays": ["January 1", "January 30 (Three Holy Hierarchs)"],
+    "bio": "One of the Cappadocian Fathers and the Three Holy Hierarchs. A shepherd, theologian and lawgiver of monastic life, he defended the divinity of the Holy Spirit and gave the Church the Divine Liturgy that bears his name."
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "id": "essentials",
+  "title": "Essential Readings for Catechumens",
+  "subtitle": "A first introduction to the Holy Fathers",
+  "description": "A short path through the heart of the faith as the Fathers taught it: who God is, why the Word became flesh, how Christ trampled down death by death, how the Church keeps the Tradition handed down to her, and what the life of repentance looks like in practice. Read one section each week and bring your questions to your catechist.",
+  "audience": "Catechumens",
+  "featured": true,
+  "level": "Introductory",
+  "pace": "weekly",
+  "color": "wine",
+  "tags": [
+    "Foundations",
+    "Creed"
+  ],
+  "sections": [
+    {
+      "title": "Week 1 · Creation and the Fall",
+      "description": "Begin where the Scriptures begin: God made all things out of nothing through His Word, and made man in His image.",
+      "scripture": [
+        "Genesis 1:1–2:3",
+        "John 1:1–18"
+      ],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "1",
+          "note": "St. Athanasius shows that the One who saves the world is the same Word who made it. Notice how he describes the grace given to man in paradise, and what was lost when man turned away from God.",
+          "questions": [
+            "Why does Athanasius insist that creation and salvation are the work of the same Word?",
+            "What does it mean that man was made \"in the image\" of God?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 · Why God Became Man",
+      "scripture": [
+        "Romans 5:12–21"
+      ],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "2",
+          "note": "The \"divine dilemma\": it was unworthy of God's goodness to let His creation perish, yet His word that death would follow sin could not be false. Repentance alone could not heal corruption.",
+          "questions": [
+            "Why was repentance alone not enough to restore man?",
+            "How does the Incarnation answer the \"dilemma\" Athanasius describes?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 · The Cross and the Resurrection",
+      "description": "The centre of the Paschal faith: \"Christ is risen from the dead, trampling down death by death.\"",
+      "scripture": [
+        "1 Corinthians 15:1–28"
+      ],
+      "readings": [
+        {
+          "work": "on-the-incarnation",
+          "chapter": "4",
+          "note": "Why did Christ die publicly, and why on a Cross? Athanasius reads the details of the Passion as the work of the Physician of our souls.",
+          "questions": [
+            "Why does Athanasius say the Lord's death had to be public?"
+          ]
+        },
+        {
+          "work": "on-the-incarnation",
+          "chapter": "5",
+          "note": "The proof of the Resurrection is the courage of Christians before death. Compare this with the Paschal Troparion and the Catechetical Homily of St. John Chrysostom read at Pascha.",
+          "questions": [
+            "What evidence does Athanasius offer that death has been destroyed?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 · The Holy Spirit and Holy Tradition",
+      "scripture": [
+        "Acts 2:1–42",
+        "2 Thessalonians 2:15"
+      ],
+      "readings": [
+        {
+          "work": "on-the-holy-spirit",
+          "chapter": "27",
+          "note": "St. Basil's famous witness that the Church keeps both the written Scriptures and the unwritten Tradition received from the Apostles: signing with the Cross, facing east to pray, the blessing of the baptismal water and more. Much of what you see in the services is named here.",
+          "questions": [
+            "Which of the practices Basil names have you already seen in the Church's services?",
+            "Why does Basil say that rejecting the unwritten customs would harm the Gospel itself?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 · The Christian Life",
+      "description": "What the faith looks like when it is lived. St. Anthony hears the Gospel read in church and obeys it.",
+      "scripture": [
+        "Matthew 19:16–30",
+        "Matthew 6:25–34"
+      ],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "1-2",
+          "note": "A young man hears the words of Christ read in the Liturgy and takes them as spoken to him.",
+          "questions": [
+            "What did Anthony do when he heard the Gospel? What might obedience to the Gospel look like in your life?"
+          ]
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "3-4",
+          "note": "Notice how Anthony learns virtue: by seeking out holy people and imitating what is good in each of them."
+        },
+        {
+          "work": "life-of-anthony",
+          "chapter": "16-20",
+          "note": "Anthony's teaching on perseverance: not to say, \"We have lived in the discipline a long time,\" but \"rather as though making a beginning daily let us increase our earnestness.\""
+        }
+      ]
+    },
+    {
+      "title": "Week 6 · The End of All Things",
+      "scripture": [
+        "Matthew 25:31–46"
+      ],
+      "readings": [
+        {
+          "work": "life-of-anthony",
+          "chapter": "91",
+          "note": "The last counsel of a holy elder to his disciples."
+        },
+        {
+          "work": "on-the-incarnation",
+          "chapter": "9",
+          "note": "Athanasius closes by sending us to the Scriptures, read with a pure life and in the company of the saints, and by pointing to Christ's Second Coming.",
+          "questions": [
+            "According to Athanasius, what is needed to understand the Scriptures rightly?"
+          ]
+        }
+      ]
+    }
+  ]
+}
