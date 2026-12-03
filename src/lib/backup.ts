@@ -34,13 +34,18 @@ export function checkBackup(value: unknown): string | null {
   return null
 }
 
-/** Replace this site's stored data with the backup's. */
-export function restoreBackup(backup: Backup, storage: Storage = localStorage) {
+/** Remove everything this site has stored. */
+export function clearData(storage: Storage = localStorage) {
   const existing: string[] = []
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i)
     if (key?.startsWith(PREFIX)) existing.push(key)
   }
   existing.forEach((k) => storage.removeItem(k))
+}
+
+/** Replace this site's stored data with the backup's. */
+export function restoreBackup(backup: Backup, storage: Storage = localStorage) {
+  clearData(storage)
   for (const [k, v] of Object.entries(backup.data)) storage.setItem(k, JSON.stringify(v))
 }

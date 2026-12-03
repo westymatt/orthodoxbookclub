@@ -29,7 +29,7 @@ export function GlossaryText({ children }: { children: string }) {
             <span
               id={id}
               popover="auto"
-              className="glossary-pop w-72 font-sans not-italic rounded-xl border border-line bg-surface p-4 text-left text-sm leading-relaxed text-ink shadow-xl"
+              className="anchored-pop w-72 font-sans not-italic rounded-xl border border-line bg-surface p-4 text-left text-sm leading-relaxed text-ink shadow-xl"
             >
               <span className="block font-display text-lg font-semibold">{seg.entry.term}</span>
               <span className="mt-1 block text-ink/80">{seg.entry.definition}</span>

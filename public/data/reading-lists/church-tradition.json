@@ -9,6 +9,7 @@
   "pace": "weekly",
   "color": "gold",
   "tags": ["Holy Tradition", "Church"],
+  "stages": ["inquirer", "orthodox"],
   "sections": [
     {
       "title": "Week 1 · Scripture and Tradition",

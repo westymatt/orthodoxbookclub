@@ -14,6 +14,11 @@
   --wine-soft: #f3e3e3;
   --gold: #a67c25;
   --gold-soft: #f6ecd4;
+  /* Reading-calendar scale: one hue, light to dark (validated with the dataviz skill's checker). */
+  --heat-1: #cfae5f;
+  --heat-2: #b18431;
+  --heat-3: #8a6119;
+  --heat-4: #583b06;
   --page-shadow: 0 1px 2px rgb(60 40 20 / 0.08), 0 12px 32px -12px rgb(60 40 20 / 0.25);
   color-scheme: light;
 }
@@ -29,6 +34,11 @@
   --wine-soft: #3a1d22;
   --gold: #dcb466;
   --gold-soft: #3a2f1a;
+  /* In dark mode more reading is brighter: chosen steps, not an inversion. */
+  --heat-1: #6b5226;
+  --heat-2: #977434;
+  --heat-3: #c49a4b;
+  --heat-4: #f0d08a;
   --page-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
@@ -149,14 +159,15 @@
 
 /* Glossary definitions: anchored under the word where CSS anchor positioning
    is supported (the popover's invoker is its implicit anchor), centred otherwise. */
-.glossary-pop {
+/* A native popover placed beside the button that opens it (centred where anchoring is unsupported). */
+.anchored-pop {
   margin: auto;
 }
-.glossary-pop::backdrop {
+.anchored-pop::backdrop {
   background: transparent;
 }
 @supports (position-area: bottom) {
-  .glossary-pop {
+  .anchored-pop {
     inset: auto;
     margin: 8px 0;
     position-area: bottom span-right;

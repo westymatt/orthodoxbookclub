@@ -9,6 +9,7 @@
   "pace": "daily",
   "color": "purple",
   "tags": ["Prayer", "Great Lent"],
+  "stages": ["inquirer", "catechumen", "orthodox"],
   "sections": [
     {
       "title": "Day 1 · The Call",

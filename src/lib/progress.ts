@@ -8,6 +8,8 @@ export interface ProgressState {
   positions: Record<string, number>
   /** list id -> reading plan */
   plans: Record<string, { start: string }>
+  /** YYYY-MM-DD -> seconds spent reading that day */
+  activity: Record<string, number>
   last?: { work: string; chapter: string; list?: string; at: string }
 }
 
@@ -15,13 +17,14 @@ export const PROGRESS_KEY = 'early-fathers:progress:v1'
 
 const store = createPersistentStore<ProgressState>(
   PROGRESS_KEY,
-  () => ({ read: {}, positions: {}, plans: {} }),
+  () => ({ read: {}, positions: {}, plans: {}, activity: {} }),
   (raw) => {
     const r = asRecord(raw)
     return {
       read: asRecord(r.read) as ProgressState['read'],
       positions: asRecord(r.positions) as ProgressState['positions'],
       plans: asRecord(r.plans) as ProgressState['plans'],
+      activity: asRecord(r.activity) as ProgressState['activity'],
       last: r.last as ProgressState['last'],
     }
   },
@@ -72,3 +75,9 @@ export function endPlan(listId: string) {
     return { ...s, plans }
   })
 }
+
+/** Add reading time to a day's total. */
+export function addActivity(date: string, seconds: number) {
+  store.set((s) => ({ ...s, activity: { ...s.activity, [date]: (s.activity[date] ?? 0) + seconds } }))
+}
+

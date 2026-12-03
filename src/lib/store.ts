@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 /**
  * A tiny external store persisted to localStorage. All visitor state (progress,
@@ -65,4 +65,19 @@ export function useStore<T>(store: PersistentStore<T>): T {
 /** Narrow an unknown JSON value to a plain object. */
 export function asRecord(raw: unknown): Record<string, unknown> {
   return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {}
+}
+
+/**
+ * Small UI choices worth remembering between visits (filters, last selections),
+ * all in one store. Use like useState: `const [tag, setTag] = usePersisted('library.tag', null)`.
+ */
+const ui = createPersistentStore<Record<string, unknown>>('early-fathers:ui:v1', () => ({}), asRecord)
+
+export function usePersisted<T>(name: string, initial: T): [T, (value: T) => void] {
+  const all = useStore(ui)
+  const stored = all[name]
+  // A stored value of a different type (from an older version) falls back to the default.
+  const value = stored !== undefined && typeof stored === typeof initial ? (stored as T) : initial
+  const set = useCallback((next: T) => ui.set((s) => ({ ...s, [name]: next })), [name])
+  return [value, set]
 }

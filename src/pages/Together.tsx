@@ -3,11 +3,13 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { BookClubMark } from '../components/OrthodoxCross'
 import { ShareButton } from '../components/ShareButton'
-import { Ornament, PageHeader, PageTitle, SectionHeading } from '../components/ui'
+import { PageHeader, PageTitle, Quote, SectionHeading, Steps } from '../components/ui'
 import { useLibrary } from '../data/context'
 import { listDuration } from '../lib/liturgical'
-import { inviteUrl, longDate, nextWeekday } from '../lib/invite'
+import { longDate } from '../lib/format'
+import { inviteUrl, nextWeekday } from '../lib/invite'
 import { today } from '../lib/plan'
+import { usePersisted } from '../lib/store'
 
 const STEPS = [
   {
@@ -86,16 +88,7 @@ export function Together() {
         <BookClubMark className="hidden h-32 text-gold/70 lg:block" />
       </div>
 
-      <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="relative rounded-2xl border border-line/80 p-6">
-            <span className="absolute top-5 right-6 font-display text-4xl text-gold/30 lining-nums">{i + 1}</span>
-            <s.icon className="size-6 text-wine" />
-            <h2 className="mt-4 font-display text-xl font-semibold">{s.title}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
-          </li>
-        ))}
-      </ol>
+      <Steps items={STEPS} className="mt-12" />
 
       <InviteBuilder />
 
@@ -151,13 +144,9 @@ export function Together() {
         </aside>
       </div>
 
-      <figure className="mx-auto mt-24 max-w-3xl text-center">
-        <Ornament />
-        <blockquote className="mt-8 font-serif text-2xl leading-relaxed text-balance italic sm:text-3xl">
-          “For where two or three are gathered together in my name, there am I in the midst of them.”
-        </blockquote>
-        <figcaption className="mt-4 text-sm text-muted">Matthew 18:20</figcaption>
-      </figure>
+      <Quote cite="Matthew 18:20">
+        For where two or three are gathered together in my name, there am I in the midst of them.
+      </Quote>
 
       <p className="mt-16 text-center text-sm text-muted">
         {lib.readingLists.length} reading lists to choose from.{' '}
@@ -172,10 +161,10 @@ export function Together() {
 /** Choose a list and a first meeting date; get a link to send to the group. */
 function InviteBuilder() {
   const lib = useLibrary()
-  const [listId, setListId] = useState(lib.readingLists[0]?.id ?? '')
+  const [listId, setListId] = usePersisted('together.list', lib.readingLists[0]?.id ?? '')
   // Default to the coming Sunday: many groups meet after the Liturgy.
   const [start, setStart] = useState(() => nextWeekday(today(), 0))
-  const list = lib.readingList(listId)
+  const list = lib.readingList(listId) ?? lib.readingLists[0]
   if (!list) return null
   const url = inviteUrl(location.href, list.id, start)
   const unit = list.pace === 'daily' ? 'day' : 'week'
@@ -194,7 +183,7 @@ function InviteBuilder() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="text-sm">
               <span className="mb-1.5 block font-medium">Reading list</span>
-              <select className={field} value={listId} onChange={(e) => setListId(e.target.value)}>
+              <select className={field} value={list.id} onChange={(e) => setListId(e.target.value)}>
                 {lib.readingLists.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.title}

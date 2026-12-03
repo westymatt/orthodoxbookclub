@@ -1,13 +1,11 @@
-import { ArrowRight, BookMarked, BookOpenText, CalendarDays, Languages, ListChecks, Search, Users } from 'lucide-react'
+import { ArrowRight, BookOpenText, Languages, ListChecks, Search, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ReadingListCard, WorkCard } from '../components/Cards'
 import { BookClubMark, CrossEmblem } from '../components/OrthodoxCross'
-import { Ornament, PageTitle, SectionHeading } from '../components/ui'
+import { Today } from '../components/Today'
+import { PageTitle, Quote, SectionHeading, Steps } from '../components/ui'
 import { useLibrary } from '../data/context'
-import { readerHref } from '../lib/format'
-import { planStatus, today } from '../lib/plan'
-import { countRead, isRead, useProgress } from '../lib/progress'
 
 const STEPS = [
   {
@@ -63,23 +61,10 @@ export function Home() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <PlanToday />
-        <ContinueReading />
+        <Today className="mt-10" />
 
-        <section className="mt-16" aria-labelledby="how">
-          <h2 id="how" className="sr-only">
-            How it works
-          </h2>
-          <ol className="grid gap-4 sm:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative rounded-2xl border border-line/80 p-6">
-                <span className="absolute top-5 right-6 font-display text-4xl text-gold/30 lining-nums">{i + 1}</span>
-                <s.icon className="size-6 text-wine" />
-                <h3 className="mt-4 font-display text-xl font-semibold">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+        <section className="mt-16" aria-label="How it works">
+          <Steps items={STEPS} />
         </section>
 
         <section className="mt-20">
@@ -108,15 +93,15 @@ export function Home() {
           />
         </section>
 
-        <figure className="mx-auto mt-24 max-w-3xl text-center">
-          <Ornament />
-          <blockquote className="mt-8 font-serif text-2xl leading-relaxed text-balance italic sm:text-3xl">
-            “He, indeed, assumed humanity that we might become God.”
-          </blockquote>
-          <figcaption className="mt-4 text-sm text-muted">
-            St. Athanasius, <cite>On the Incarnation</cite> §54
-          </figcaption>
-        </figure>
+        <Quote
+          cite={
+            <>
+              St. Athanasius, <cite>On the Incarnation</cite> §54
+            </>
+          }
+        >
+          He, indeed, assumed humanity that we might become God.
+        </Quote>
 
         <section className="mt-24">
           <SectionHeading title="In the library" to="/library" linkLabel="Full library" />
@@ -128,39 +113,6 @@ export function Home() {
         </section>
       </div>
     </>
-  )
-}
-
-function ContinueReading() {
-  const lib = useLibrary()
-  const { last, positions, plans } = useProgress()
-  const work = last && lib.work(last.work)
-  const chapter = work?.chapters.find((c) => c.id === last?.chapter)
-  if (!last || !work || !chapter) return null
-  const list = last.list ? lib.readingList(last.list) : undefined
-  // A reading plan card already points into this list.
-  if (list && plans[list.id]) return null
-  const page = positions[`${work.id}/${chapter.id}`]
-
-  return (
-    <Link
-      to={readerHref(last, list?.id)}
-      className="card group mt-10 flex items-center gap-4 border-gold/40 bg-gold-soft/40 p-5 transition hover:bg-gold-soft/70"
-    >
-      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold text-white dark:text-paper">
-        <BookMarked className="size-5" />
-      </span>
-      <div className="min-w-0">
-        <p className="eyebrow">Continue where you left off</p>
-        <p className="truncate font-display text-xl font-semibold">
-          {work.title}: {chapter.title}
-        </p>
-        <p className="text-xs text-muted">
-          {[list && `from ${list.title}`, page && `page ${page}`].filter(Boolean).join(' · ')}
-        </p>
-      </div>
-      <ArrowRight className="ml-auto size-5 shrink-0 text-gold transition group-hover:translate-x-1" />
-    </Link>
   )
 }
 
@@ -196,54 +148,6 @@ function ToolLink({ to, icon, title, text }: { to: string; icon: ReactNode; titl
       </span>
       <ArrowRight className="ml-auto size-4 shrink-0 self-center text-muted transition group-hover:translate-x-0.5 group-hover:text-wine" />
     </Link>
-  )
-}
-
-/** For each active reading plan: what is due now, and the next unread reading in it. */
-function PlanToday() {
-  const lib = useLibrary()
-  const progress = useProgress()
-  const due = Object.entries(progress.plans).flatMap(([id, plan]) => {
-    const list = lib.readingList(id)
-    if (!list) return []
-    const readings = lib.resolve(list)
-    const status = planStatus({
-      start: plan.start,
-      on: today(),
-      pace: list.pace ?? 'weekly',
-      sectionSizes: list.sections.map((s) => s.readings.length),
-      done: countRead(progress, readings.map((r) => r.key)),
-    })
-    const next = readings.find((r) => !isRead(progress, r.key))
-    return status.finished || !next ? [] : [{ list, status, next }]
-  })
-  if (!due.length) return null
-
-  return (
-    <section className="mt-10 grid gap-3" aria-label="Your reading plans">
-      {due.map(({ list, status, next }) => (
-        <Link
-          key={list.id}
-          to={readerHref(next, list.id)}
-          className="card group flex items-center gap-4 p-5 transition hover:border-gold/60"
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-wine text-white dark:text-paper">
-            <CalendarDays className="size-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="eyebrow">
-              {list.title} · {status.label}
-              {status.behind > 0 && <span className="text-wine normal-case tracking-normal"> · {status.behind} behind</span>}
-            </p>
-            <p className="truncate font-display text-xl font-semibold">
-              {next.title ?? `${next.chapterData.label}: ${next.chapterData.title}`}
-            </p>
-            <p className="text-xs text-muted italic">{next.workData.title}</p>
-          </div>
-          <ArrowRight className="ml-auto size-5 shrink-0 text-wine transition group-hover:translate-x-1" />
-        </Link>
-      ))}
-    </section>
   )
 }
 

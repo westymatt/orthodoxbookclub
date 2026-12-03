@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ComponentType, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useLibrary } from '../data/context'
 import { OrthodoxCross } from './OrthodoxCross'
@@ -113,5 +113,110 @@ export function Chip({
     >
       {children}
     </button>
+  )
+}
+
+/** A numbered row of cards: "1 Choose a list, 2 Read slowly, 3 …". */
+export function Steps({
+  items,
+  className = '',
+}: {
+  items: { icon: ComponentType<{ className?: string }>; title: string; text: string }[]
+  className?: string
+}) {
+  return (
+    <ol className={`grid gap-4 sm:grid-cols-2 ${items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} ${className}`}>
+      {items.map((s, i) => (
+        <li key={s.title} className="relative rounded-2xl border border-line/80 p-6">
+          <span className="absolute top-5 right-6 font-display text-4xl text-gold/30 lining-nums">{i + 1}</span>
+          <s.icon className="size-6 text-wine" />
+          <h3 className="mt-4 font-display text-xl font-semibold">{s.title}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** A centred quotation beneath an ornament. */
+export function Quote({ children, cite }: { children: ReactNode; cite: ReactNode }) {
+  return (
+    <figure className="mx-auto mt-24 max-w-3xl text-center">
+      <Ornament />
+      <blockquote className="mt-8 font-serif text-2xl leading-relaxed text-balance italic sm:text-3xl">
+        “{children}”
+      </blockquote>
+      <figcaption className="mt-4 text-sm text-muted">{cite}</figcaption>
+    </figure>
+  )
+}
+
+/** A quiet button that asks "Are you sure?" inline before doing something destructive. */
+export function ConfirmButton({
+  question,
+  action,
+  onConfirm,
+  children,
+  className = '',
+}: {
+  question: string
+  /** Label of the confirming button, e.g. "Delete" */
+  action: string
+  onConfirm: () => void
+  children: ReactNode
+  className?: string
+}) {
+  const [asking, setAsking] = useState(false)
+  if (!asking)
+    return (
+      <button className={`btn py-1.5 text-muted hover:text-ink ${className}`} onClick={() => setAsking(true)}>
+        {children}
+      </button>
+    )
+  return (
+    <span className={`flex flex-wrap items-center gap-2 text-sm ${className}`} role="group">
+      {question}
+      <button
+        className="btn bg-wine-soft py-1.5 text-wine"
+        onClick={() => {
+          setAsking(false)
+          onConfirm()
+        }}
+      >
+        {action}
+      </button>
+      <button className="btn py-1.5 text-muted" onClick={() => setAsking(false)}>
+        Cancel
+      </button>
+    </span>
+  )
+}
+
+/** A labelled text field that saves as you type. */
+export function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  hint,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+  hint?: string
+}) {
+  return (
+    <label className="block text-sm">
+      <span className="mb-1.5 block font-medium">{label}</span>
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        maxLength={120}
+        className="w-full rounded-xl border border-line bg-surface px-3 py-2 outline-none placeholder:text-muted/70 focus:border-gold"
+      />
+      {hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}
+    </label>
   )
 }

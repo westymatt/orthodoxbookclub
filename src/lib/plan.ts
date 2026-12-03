@@ -1,4 +1,4 @@
-import type { Pace } from '../types'
+import type { Pace, ReadingList } from '../types'
 
 export interface PlanStatus {
   /** 0-based index of the section that is due now (clamped to the list). */
@@ -55,4 +55,15 @@ export function planStatus(input: {
     behind: Math.max(0, expected - done),
     label: `${pace === 'daily' ? 'Day' : 'Week'} ${current + 1}`,
   }
+}
+
+/** planStatus for a reading list followed from `start`, with `done` of its readings finished. */
+export function listPlanStatus(list: ReadingList, start: string, done: number, on = today()): PlanStatus {
+  return planStatus({
+    start,
+    on,
+    pace: list.pace ?? 'weekly',
+    sectionSizes: list.sections.map((s) => s.readings.length),
+    done,
+  })
 }

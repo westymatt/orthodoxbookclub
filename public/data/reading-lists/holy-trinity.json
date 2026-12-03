@@ -12,6 +12,7 @@
     "Holy Trinity",
     "Creed"
   ],
+  "stages": ["catechumen", "orthodox"],
   "sections": [
     {
       "title": "The Word of God",

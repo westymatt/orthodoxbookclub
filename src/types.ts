@@ -6,6 +6,8 @@ export interface SiteInfo {
   description: string
   /** The site's public address, e.g. "https://orthodoxbookclub.org". Shown in the footer and on handouts. */
   url?: string
+  /** Contact address, shown on the Contact page */
+  email?: string
 }
 
 export interface Prayer {
@@ -102,6 +104,8 @@ export interface ReadingListSection {
 }
 
 export type Level = 'Introductory' | 'Intermediate' | 'Advanced'
+/** Where a reader is on the way into (or within) the Church; set in their profile. */
+export type Stage = 'inquirer' | 'catechumen' | 'orthodox'
 /** How a reading plan advances: one section per week or per day. */
 export type Pace = 'weekly' | 'daily'
 
@@ -116,6 +120,8 @@ export interface ReadingList {
   pace?: Pace
   color?: CoverColor
   tags?: string[]
+  /** Readers this list is suggested to, by the stage in their profile. */
+  stages?: Stage[]
   sections: ReadingListSection[]
 }
 

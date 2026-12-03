@@ -50,3 +50,20 @@ export function downloadText(filename: string, text: string, type = 'text/markdo
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 0)
 }
+
+/** "Monday, December 7" from a YYYY-MM-DD date, in the reader's locale. */
+export function longDate(date: string, withWeekday = true): string {
+  return new Date(`${date}T00:00`).toLocaleDateString(undefined, {
+    ...(withWeekday && { weekday: 'long' }),
+    month: 'long',
+    day: 'numeric',
+  })
+}
+
+/** "Dec 7" from an ISO timestamp or YYYY-MM-DD date. */
+export function shortDate(date: string): string {
+  return new Date(date.length === 10 ? `${date}T00:00` : date).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+  })
+}

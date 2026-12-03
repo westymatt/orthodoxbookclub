@@ -2,21 +2,27 @@ import { Search } from 'lucide-react'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { WorkCard } from '../components/Cards'
-import { PageHeader, PageTitle } from '../components/ui'
+import { Chip, PageHeader, PageTitle } from '../components/ui'
 import { useLibrary } from '../data/context'
 import { readerHref } from '../lib/format'
+import { useShelf } from '../lib/shelf'
+import { usePersisted } from '../lib/store'
+
+const SAVED = 'Saved'
 
 export function Library() {
   const lib = useLibrary()
+  const { saved } = useShelf()
   const [q, setQ] = useState('')
-  const [tag, setTag] = useState<string | null>(null)
+  // '' = all works; 'Saved' = the reader's shelf; otherwise a topic tag.
+  const [tag, setTag] = usePersisted('library.tag', '')
 
   const tags = useMemo(() => [...new Set(lib.works.flatMap((w) => w.tags ?? []))].sort(), [lib.works])
   const query = useDeferredValue(q).trim().toLowerCase()
 
   // Search matches work titles, authors and chapter titles.
   const results = lib.works
-    .filter((w) => !tag || w.tags?.includes(tag))
+    .filter((w) => !tag || (tag === SAVED ? saved[w.id] : w.tags?.includes(tag)))
     .map((w) => {
       if (!query) return { work: w, chapters: [] }
       const author = lib.father(w.author)?.name ?? ''
@@ -50,23 +56,22 @@ export function Library() {
             className="w-full rounded-full border border-line bg-surface py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-muted focus:border-gold"
           />
         </label>
-        <div className="flex flex-wrap gap-2">
-          {tags.map((t) => (
-            <button
-              key={t}
-              onClick={() => setTag(tag === t ? null : t)}
-              aria-pressed={tag === t}
-              className={`rounded-full border px-3 py-1 text-xs transition ${
-                tag === t ? 'border-wine bg-wine text-white dark:text-paper' : 'border-line bg-surface text-muted hover:text-ink'
-              }`}
-            >
-              {t}
-            </button>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter works">
+          {[SAVED, ...tags].map((t) => (
+            <Chip key={t} active={tag === t} onClick={() => setTag(tag === t ? '' : t)}>
+              {t === SAVED ? `Saved (${Object.keys(saved).length})` : t}
+            </Chip>
           ))}
         </div>
       </div>
 
-      {results.length === 0 && <p className="mt-16 text-center text-muted">Nothing matches your search.</p>}
+      {results.length === 0 && (
+        <p className="mt-16 text-center text-muted">
+          {tag === SAVED && !query
+            ? 'Save a book with its bookmark and it will appear here.'
+            : 'Nothing matches your search.'}
+        </p>
+      )}
 
       {[...byFather, ...(orphans.length ? [{ father: null, items: orphans }] : [])].map(({ father, items }) => (
         <section key={father?.id ?? 'other'} className="mt-14">

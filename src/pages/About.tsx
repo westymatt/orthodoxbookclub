@@ -51,7 +51,11 @@ export function About() {
             <a href={lib.site.url} className="text-wine underline-offset-2 hover:underline">
               {new URL(lib.site.url).host}
             </a>
-            . It is free to read and free to share.
+            . It is free to read and free to share. To suggest a text or report a mistake,{' '}
+            <Link to="/contact" className="text-wine underline-offset-2 hover:underline">
+              write to us
+            </Link>
+            .
           </p>
         )}
       </div>

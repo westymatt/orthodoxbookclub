@@ -1,6 +1,7 @@
 import { Check, Clock, Download, ExternalLink } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { BookCover } from '../components/Cards'
+import { AddToList, SaveButton } from '../components/Shelf'
 import { BackLink, PageTitle, ProgressBar } from '../components/ui'
 import { useLibrary } from '../data/context'
 import { readingKey } from '../data/model'
@@ -61,6 +62,7 @@ export function WorkPage() {
                 {done === 0 ? 'Start reading' : firstUnread ? 'Continue reading' : 'Read again'}
               </Link>
             )}
+            <SaveButton workId={work.id} />
             <a href={pdfUrl} target="_blank" rel="noreferrer" className="btn-ghost">
               <ExternalLink className="size-4" /> Open full PDF
             </a>
@@ -94,10 +96,10 @@ export function WorkPage() {
           {work.chapters.map((c) => {
             const read = isRead(progress, readingKey(work.id, c.id))
             return (
-              <li key={c.id}>
+              <li key={c.id} className="flex items-center gap-1">
                 <Link
                   to={readerHref({ work: work.id, chapter: c.id })}
-                  className="group flex items-baseline gap-4 py-4 transition hover:bg-surface-2/50 sm:px-2"
+                  className="group flex min-w-0 flex-1 items-baseline gap-4 py-4 transition hover:bg-surface-2/50 sm:px-2"
                 >
                   <span className="w-24 shrink-0 font-display text-lg font-semibold text-gold lining-nums sm:w-28">{c.label}</span>
                   <span className="flex-1 leading-snug group-hover:text-wine">
@@ -113,6 +115,12 @@ export function WorkPage() {
                     {pageSpan(c.startPage, c.endPage)}
                   </span>
                 </Link>
+                <AddToList
+                  work={work.id}
+                  chapter={c.id}
+                  label=""
+                  className="grid size-9 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+                />
               </li>
             )
           })}

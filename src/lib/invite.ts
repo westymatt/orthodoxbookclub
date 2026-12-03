@@ -21,15 +21,6 @@ export function inviteUrl(page: string, listId: string, start: string): string {
   return `${page.split('#')[0]}#/lists/${encodeURIComponent(listId)}?start=${start}`
 }
 
-/** "Monday, December 7", from a YYYY-MM-DD date, in the reader's locale. */
-export function longDate(date: string, withWeekday = true): string {
-  return new Date(`${date}T00:00`).toLocaleDateString(undefined, {
-    ...(withWeekday && { weekday: 'long' }),
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
 /** The next given weekday (0 = Sunday) on or after a date, as YYYY-MM-DD. */
 export function nextWeekday(from: string, weekday: number): string {
   const [y, m, d] = from.split('-').map(Number)

@@ -10,12 +10,16 @@ export function ShareButton({
   title,
   text,
   label = 'Share invite',
+  copyLabel = 'Copy invite link',
   className = 'btn-ghost py-1.5',
 }: {
   url: string
   title: string
   text?: string
+  /** Shown where the system share sheet is used (phones) */
   label?: string
+  /** Shown where the link is copied instead */
+  copyLabel?: string
   className?: string
 }) {
   const [copied, setCopied] = useState(false)
@@ -51,7 +55,7 @@ export function ShareButton({
         </>
       ) : (
         <>
-          <Link2 className="size-4" /> {label === 'Share invite' ? 'Copy invite link' : label}
+          <Link2 className="size-4" /> {copyLabel}
         </>
       )}
     </button>

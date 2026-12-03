@@ -1,8 +1,10 @@
-import { BookMarked, Moon, Search, Sun } from 'lucide-react'
+import { Moon, Search, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { useLibrary } from '../data/context'
+import { isTyping } from '../lib/dom'
 import { toggleTheme, usePreferences, useTheme } from '../lib/preferences'
+import { useProfile } from '../lib/profile'
 import { BookClubMark, OrthodoxCross } from './OrthodoxCross'
 
 const NAV = [
@@ -31,9 +33,7 @@ export function Layout() {
   // "/" opens search from anywhere, as on many sites.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement
-      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return
-      if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return
       e.preventDefault()
       navigate('/search')
     }
@@ -74,8 +74,8 @@ export function Layout() {
               <NavLink to="/search" className={iconClass} aria-label="Search the texts" title="Search  ( / )">
                 <Search className="size-[18px]" />
               </NavLink>
-              <NavLink to="/me" className={iconClass} aria-label="My reading" title="My reading">
-                <BookMarked className="size-[18px]" />
+              <NavLink to="/me" end={false} className={iconClass} aria-label="My reading" title="My reading">
+                <Avatar />
               </NavLink>
               <button
                 onClick={toggleTheme}
@@ -104,6 +104,18 @@ export function Layout() {
       {!focus && <Footer />}
       <ScrollRestoration />
     </div>
+  )
+}
+
+/** The reader's initial, once they have given their name in their profile. */
+function Avatar() {
+  const initial = useProfile().name.trim()[0]?.toUpperCase()
+  return initial ? (
+    <span className="grid size-7 place-items-center rounded-full bg-gold font-display text-base font-semibold text-white dark:text-paper">
+      {initial}
+    </span>
+  ) : (
+    <UserRound className="size-[18px]" />
   )
 }
 
@@ -138,8 +150,15 @@ function Footer() {
         </div>
         <div>
           <p className="eyebrow">Explore</p>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-1">
-            {[...NAV, { to: '/search', label: 'Search' }, { to: '/me', label: 'My reading' }, { to: '/about', label: 'About' }].map(
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
+            {[
+              ...NAV,
+              { to: '/search', label: 'Search' },
+              { to: '/me', label: 'My reading' },
+              { to: '/me/profile', label: 'Profile' },
+              { to: '/about', label: 'About' },
+              { to: '/contact', label: 'Contact' },
+            ].map(
               (n) => (
                 <li key={n.to}>
                   <Link to={n.to} className="text-muted hover:text-wine">
@@ -159,6 +178,14 @@ function Footer() {
             </Link>
             .
           </p>
+          {site.email && (
+            <p className="mt-3 text-muted">
+              Questions or corrections:{' '}
+              <a href={`mailto:${site.email}`} className="text-wine hover:underline">
+                {site.email}
+              </a>
+            </p>
+          )}
         </div>
       </div>
       <div className="border-t border-line/60">

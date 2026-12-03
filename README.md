@@ -4,7 +4,8 @@
 
 A static React site for catechumens, parish study groups and households: a library of writings by
 the Holy Fathers (as PDFs) plus reading lists of chosen chapters. All content is driven by JSON files. There is no backend and no
-database. Reading progress, personal notes and preferences are saved in the visitor's browser (localStorage).
+database. Everything about a visitor (profile, progress, reading time, notes, saved books, their own
+lists, preferences, remembered filters) is saved in their browser's localStorage and never sent anywhere.
 
 ## Features
 
@@ -33,8 +34,19 @@ database. Reading progress, personal notes and preferences are saved in the visi
   result opens the reader at the matching passage, highlighted.
 - **A glossary** of terms readers meet (Theotokos, Logos, Holy Tradition…). Terms in reading notes
   are underlined and open a short definition.
-- **My reading:** lists in progress, recently finished readings, all your notes (export to Markdown),
-  and a backup file to move your progress to another device.
+- **My reading** (`/#/me`): a dashboard with this week's minutes against a goal, a day streak,
+  readings finished, a 16-week reading calendar (with a table view), plan readings due today, your own
+  lists, lists in progress, suggestions for your stage, your shelf of saved books, recently finished
+  readings and all your notes (export to Markdown). Reading time is counted only while a reading is
+  open and in use.
+- **Profile** (`/#/me/profile`): name, patron saint, stage (inquirer, catechumen, Orthodox), parish,
+  catechist and a weekly goal. They personalise the dashboard, suggest lists, and are printed on
+  handouts and exported notes. Backup, restore and "erase all my data" live here too.
+- **Your own reading lists:** make a list from any chapters (*Add to list* in the library and the
+  reader), reorder it, and set readings per week or day. Your lists work like the curated ones:
+  progress, plans and printing.
+- **Saved books:** bookmark any work; see your shelf in the library and on the dashboard.
+- **Contact** (`/#/contact`): the site's email address (`site.email` in `library.json`).
 - **A printable handout** of any reading list, including the questions, for catechism class.
 - **A library** grouped by Church Father, with search, topic filters and a contents page for each work.
 - Light and dark themes, a mobile layout, a skip link and keyboard access.
@@ -88,7 +100,8 @@ scripts/
 src/
   data/                     model.ts (pure, unit-tested), load.ts + text.ts (fetch), context + provider
   lib/                      pure logic (search, chapterText, plan, glossary, sections: all unit-tested),
-                            and localStorage stores for progress, notes, preferences, backup
+                            and localStorage stores (store.ts) for progress, notes, preferences,
+                            profile, shelf (saved books and custom lists) and remembered UI choices
   components/               layout, cards, the Orthodox cross and emblem, glossary text, shared UI
   pages/                    one file per route; reader/ holds the reader (pages and text views)
 ```
@@ -102,7 +115,7 @@ JSON on a deployed site without rebuilding.
 
 ```json
 {
-  "site": { "title": "Orthodox Book Club", "tagline": "…", "description": "…", "url": "https://orthodoxbookclub.org" },
+  "site": { "title": "Orthodox Book Club", "tagline": "…", "description": "…", "url": "https://orthodoxbookclub.org", "email": "admin@orthodoxbookclub.org" },
   "prayer": { "title": "Prayer before reading", "text": "Illumine our hearts, O Master…" },
   "fathers": "fathers.json",
   "glossary": "glossary.json",
@@ -189,6 +202,8 @@ The order of `works` and `readingLists` is the order they appear on the site. `p
 - `featured: true` lists appear on the home page.
 - `level` is `Introductory`, `Intermediate` or `Advanced`. Lists can be filtered by level.
 - `pace` is `weekly` (default) or `daily`: one section per week or per day when following a plan.
+- `stages` lists who the list is suggested to on the dashboard: any of `inquirer`, `catechumen`,
+  `orthodox`. Ids beginning `my-` are reserved for readers' own lists.
 - `color` is the liturgical colour of the list's card and header: one of the cover colours above.
 - `scripture` (per section) lists passages to read alongside the Fathers.
 

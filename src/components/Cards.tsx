@@ -6,6 +6,7 @@ import { countRead, useProgress } from '../lib/progress'
 import { listDuration, liturgicalGradient } from '../lib/liturgical'
 import type { ReadingList, Work } from '../types'
 import { OrthodoxCross } from './OrthodoxCross'
+import { SaveButton } from './Shelf'
 import { ProgressBar } from './ui'
 
 export function ReadingListCard({ list }: { list: ReadingList }) {
@@ -84,14 +85,16 @@ export function WorkCard({ work }: { work: Work }) {
   const lib = useLibrary()
   const author = lib.father(work.author)
   return (
-    <Link
-      to={`/library/${work.id}`}
-      className="card group flex gap-5 p-5 transition hover:border-gold/60 hover:shadow-xl hover:shadow-gold/10"
-    >
+    // The whole card links to the work; the save button sits above that link, not inside it.
+    <div className="card group relative flex gap-5 p-5 transition hover:border-gold/60 hover:shadow-xl hover:shadow-gold/10">
       <BookCover work={work} />
-      <div className="min-w-0">
+      <div className="min-w-0 pr-8">
         <p className="text-xs text-muted">{author?.name ?? work.author}</p>
-        <h3 className="mt-0.5 font-display text-xl leading-snug font-semibold group-hover:text-wine">{work.title}</h3>
+        <h3 className="mt-0.5 font-display text-xl leading-snug font-semibold group-hover:text-wine">
+          <Link to={`/library/${work.id}`} className="after:absolute after:inset-0 after:rounded-[inherit]">
+            {work.title}
+          </Link>
+        </h3>
         {work.originalTitle && <p className="font-serif text-sm text-muted italic">{work.originalTitle}</p>}
         <p className="mt-2 line-clamp-2 text-sm text-ink/75">{work.summary}</p>
         <p className="mt-3 text-xs text-muted">
@@ -99,7 +102,12 @@ export function WorkCard({ work }: { work: Work }) {
           {work.date ? ` · ${work.date}` : ''}
         </p>
       </div>
-    </Link>
+      <SaveButton
+        workId={work.id}
+        iconOnly
+        className="absolute top-4 right-4 z-10 grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+      />
+    </div>
   )
 }
 

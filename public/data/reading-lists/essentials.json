@@ -12,6 +12,7 @@
     "Foundations",
     "Creed"
   ],
+  "stages": ["inquirer", "catechumen"],
   "sections": [
     {
       "title": "Week 1 · Creation and the Fall",

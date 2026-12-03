@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { useLibrary } from '../../data/context'
+import { useLists } from '../../data/lists'
 import { readingKey } from '../../data/model'
 import { readerHref, readingMinutes } from '../../lib/format'
 import type { Chapter, ReadingList, ResolvedReading, Work } from '../../types'
@@ -37,6 +38,7 @@ export function useReadingContext(): ReadingContext | null {
   const [search] = useSearchParams()
   const listId = search.get('list')
   const lib = useLibrary()
+  const lists = useLists()
 
   return useMemo(() => {
     const work = lib.work(workId)
@@ -52,7 +54,7 @@ export function useReadingContext(): ReadingContext | null {
       after: work.chapters[index + 1],
     }
 
-    const list = listId ? lib.readingList(listId) : undefined
+    const list = listId ? lists.get(listId) : undefined
     const items = list ? lib.resolve(list) : []
     const at = items.findIndex((r) => r.work === work.id && r.chapter === chapter.id)
 
@@ -84,5 +86,5 @@ export function useReadingContext(): ReadingContext | null {
       next: stop(base.after),
       position: `${index + 1} of ${work.chapters.length}`,
     }
-  }, [lib, workId, chapterId, listId])
+  }, [lib, lists, workId, chapterId, listId])
 }

@@ -4,7 +4,7 @@
 //   - ids are unique, authors exist, PDFs exist
 //   - chapter page ranges are within the PDF
 //   - every reading-list entry points at a real work and chapter
-//   - list level, pace, colour and Scripture fields are well formed
+//   - list level, pace, colour, stages and Scripture fields are well formed
 //   - glossary entries are unique and their cross-references resolve
 // Usage: npm run validate
 import { existsSync, readFileSync } from 'node:fs'
@@ -80,7 +80,10 @@ for (const rel of manifest.works) {
 
 const LEVELS = ['Introductory', 'Intermediate', 'Advanced']
 const PACES = ['weekly', 'daily']
+const STAGES = ['inquirer', 'catechumen', 'orthodox']
 
+if (manifest.site?.email && !/^[^@\s]+@[^@\s]+\.[a-z]+$/i.test(manifest.site.email))
+  err('library.json: site.email is not an email address')
 if (manifest.prayer && (!manifest.prayer.title || !manifest.prayer.text))
   err('library.json: "prayer" needs "title" and "text"')
 
@@ -118,6 +121,9 @@ for (const rel of manifest.readingLists) {
   if (l.level && !LEVELS.includes(l.level)) err(`${where}: level must be one of ${LEVELS.join(', ')}`)
   if (l.pace && !PACES.includes(l.pace)) err(`${where}: pace must be one of ${PACES.join(', ')}`)
   if (l.color && !COLORS.includes(l.color)) err(`${where}: color must be one of ${COLORS.join(', ')}`)
+  if (l.id?.startsWith('my-')) err(`${where}: ids starting "my-" are kept for readers' own lists`)
+  if (l.stages && !(Array.isArray(l.stages) && l.stages.every((s) => STAGES.includes(s))))
+    err(`${where}: stages must be a list of ${STAGES.join(', ')}`)
   const seenReadings = new Set()
   let n = 0
   for (const s of l.sections ?? []) {

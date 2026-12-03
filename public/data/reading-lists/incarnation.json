@@ -12,6 +12,7 @@
     "Christology",
     "Salvation"
   ],
+  "stages": ["inquirer", "catechumen", "orthodox"],
   "sections": [
     {
       "title": "Part One · Why the Word Became Flesh",

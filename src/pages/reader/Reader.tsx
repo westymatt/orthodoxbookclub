@@ -4,8 +4,10 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { PrayerBeforeReading } from '../../components/Devotional'
 import { GlossaryText } from '../../components/GlossaryText'
 import { OrthodoxCross } from '../../components/OrthodoxCross'
+import { AddToList } from '../../components/Shelf'
 import { PageTitle } from '../../components/ui'
 import { useLibrary } from '../../data/context'
+import { isTyping } from '../../lib/dom'
 import { asset, firstSection, pageSpan } from '../../lib/format'
 import { setFocus, usePreferences } from '../../lib/preferences'
 import { isRead, recordVisit, savePosition, setRead, useProgress } from '../../lib/progress'
@@ -16,12 +18,8 @@ import { ReflectionNotes } from './ReflectionNotes'
 import { TextView } from './TextView'
 import { ReaderToolbar } from './Toolbar'
 import { scrollToPage, useCurrentPage } from './useCurrentPage'
+import { useReadingTimer } from './useReadingTimer'
 import { useReadingContext, type ReadingContext, type Stop } from './useReadingContext'
-
-const isTyping = (t: EventTarget | null) => {
-  const el = t as HTMLElement | null
-  return Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)))
-}
 
 export function Reader() {
   const ctx = useReadingContext()
@@ -53,6 +51,7 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
   useEffect(() => {
     recordVisit(work.id, chapter.id, list?.id)
   }, [work.id, chapter.id, list?.id])
+  useReadingTimer()
 
   // Where the reader left off, captured once so it does not move as they scroll.
   const [resumeFrom, setResumeFrom] = useState(() => {
@@ -274,6 +273,7 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
                 <Undo2 className="size-3" /> Marked as read · undo
               </button>
             )}
+            <AddToList work={work.id} chapter={chapter.id} className="btn mt-1 py-1.5 text-sm text-muted hover:text-ink" />
           </div>
 
           <nav className="mt-10 grid gap-3 sm:grid-cols-2" aria-label="Readings">

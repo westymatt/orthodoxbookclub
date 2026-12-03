@@ -9,6 +9,7 @@
   "pace": "weekly",
   "color": "blue",
   "tags": ["Baptism", "Sacraments"],
+  "stages": ["catechumen"],
   "sections": [
     {
       "title": "Week 1 · Made in the Image of God",
