@@ -12,6 +12,7 @@
   },
   "fathers": "fathers.json",
   "glossary": "glossary.json",
+  "saints": "saints.json",
   "works": [
     "works/on-the-incarnation.json",
     "works/on-the-holy-spirit.json",

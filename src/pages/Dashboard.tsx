@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Download, NotebookPen, Pencil, UserRound } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check, Download, NotebookPen, Pencil, UserRound } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { Link } from 'react-router'
 import { BookCover, ReadingListCard } from '../components/Cards'
@@ -11,7 +11,7 @@ import { readingKey } from '../data/model'
 import { downloadText, formatMinutes, longDate, plural, readerHref, shortDate } from '../lib/format'
 import { notesMarkdown, useNotes } from '../lib/notes'
 import { today } from '../lib/plan'
-import { profileLine, STAGES, useProfile } from '../lib/profile'
+import { backupDue, nextNameDay, profileLine, STAGES, useProfile, whenIn } from '../lib/profile'
 import { countRead, isRead, useProgress } from '../lib/progress'
 import { useShelf } from '../lib/shelf'
 import { calendarGrid, dailyTotals, HEAT_LEGEND, heatLevel, streak, weekMinutes, weekStart, type Day } from '../lib/stats'
@@ -47,6 +47,8 @@ export function Dashboard() {
         <StatTile label="Notes written" value={Object.keys(notes).length} note="kept with each reading" />
       </dl>
 
+      <BackupReminder hasData={Object.keys(progress.read).length > 0 || Object.keys(notes).length > 0} />
+
       <Today className="mt-8" />
 
       <ReadingCalendar days={days} />
@@ -58,6 +60,7 @@ export function Dashboard() {
 }
 
 function Greeting() {
+  const lib = useLibrary()
   const profile = useProfile()
   // The time of day when the page opened: it should not change as the page re-renders.
   const [hour] = useState(() => new Date().getHours())
@@ -65,6 +68,10 @@ function Greeting() {
   const name = profile.name.trim()
   const stage = STAGES.find((s) => s.id === profile.stage)?.label
   const details = [profile.patron.trim() && `Patron: ${profile.patron.trim()}`, stage, profile.parish.trim()].filter(Boolean)
+  const saint = profile.patronId ? lib.saint(profile.patronId) : undefined
+  const nameDay = saint && nextNameDay(saint.feast)
+  // When the patron's own writings are in the library, the name day links to them.
+  const patronWork = saint?.fatherId && lib.works.find((w) => w.author === saint.fatherId)
 
   return (
     <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -75,6 +82,19 @@ function Greeting() {
           {name && `, ${name}`}
         </h1>
         {details.length > 0 && <p className="mt-2 text-muted">{details.join(' · ')}</p>}
+        {nameDay && nameDay.days <= 30 && (
+          <p className="mt-2 text-sm text-gold">
+            {nameDay.days === 0 ? 'Today is your name day. Many years!' : `Your name day is ${whenIn(nameDay.days)}`}
+            {patronWork && (
+              <>
+                {' · '}
+                <Link to={`/library/${patronWork.id}`} className="underline-offset-2 hover:underline">
+                  read {lib.father(saint.fatherId!)?.shortName ?? 'your patron'}
+                </Link>
+              </>
+            )}
+          </p>
+        )}
       </div>
       {name ? (
         <Link to="/me/profile" className="btn-ghost self-start sm:self-auto">
@@ -96,6 +116,21 @@ function Greeting() {
         </Link>
       )}
     </header>
+  )
+}
+
+/** A quiet nudge to download a backup, once there is something worth keeping. */
+function BackupReminder({ hasData }: { hasData: boolean }) {
+  const profile = useProfile()
+  if (!hasData || !backupDue(profile)) return null
+  return (
+    <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+      <AlertTriangle className="size-4 shrink-0 text-gold" />
+      Your reading is saved only in this browser.
+      <Link to="/me/profile?section=data" className="text-wine hover:underline">
+        {profile.lastBackup ? 'Make a fresh backup' : 'Make a backup'}
+      </Link>
+    </p>
   )
 }
 

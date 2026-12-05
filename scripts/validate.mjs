@@ -6,6 +6,7 @@
 //   - every reading-list entry points at a real work and chapter
 //   - list level, pace, colour, stages and Scripture fields are well formed
 //   - glossary entries are unique and their cross-references resolve
+//   - patron saints have unique ids, real MM-DD feasts and known Fathers
 // Usage: npm run validate
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -107,6 +108,24 @@ if (manifest.glossary) {
     }
     for (const g of glossary)
       for (const r of g.related ?? []) if (!ids.has(r)) err(`${where}: "${g.id}" refers to unknown entry "${r}"`)
+  }
+}
+
+if (manifest.saints) {
+  const saints = readJson(manifest.saints) ?? []
+  const where = `data/${manifest.saints}`
+  if (!Array.isArray(saints)) err(`${where}: must be an array of saints`)
+  else {
+    const ids = new Set()
+    for (const s of saints) {
+      if (!s.id || !s.name) err(`${where}: entry needs id and name: ${JSON.stringify(s).slice(0, 80)}`)
+      if (ids.has(s.id)) err(`${where}: duplicate id "${s.id}"`)
+      ids.add(s.id)
+      const [m, d] = String(s.feast ?? '').split('-').map(Number)
+      const valid = /^\d\d-\d\d$/.test(s.feast ?? '') && m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(2024, m, 0)).getUTCDate()
+      if (!valid) err(`${where}: "${s.id}" feast must be a real date as "MM-DD"`)
+      if (s.fatherId && !fatherIds.has(s.fatherId)) err(`${where}: "${s.id}" refers to unknown Father "${s.fatherId}"`)
+    }
   }
 }
 

@@ -199,12 +199,15 @@ export function Field({
   onChange,
   placeholder,
   hint,
+  list,
 }: {
   label: string
   value: string
   onChange: (value: string) => void
   placeholder?: string
-  hint?: string
+  hint?: ReactNode
+  /** id of a <datalist> of suggestions */
+  list?: string
 }) {
   return (
     <label className="block text-sm">
@@ -213,6 +216,7 @@ export function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        list={list}
         maxLength={120}
         className="w-full rounded-xl border border-line bg-surface px-3 py-2 outline-none placeholder:text-muted/70 focus:border-gold"
       />

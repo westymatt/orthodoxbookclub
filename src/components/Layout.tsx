@@ -4,7 +4,8 @@ import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } fr
 import { useLibrary } from '../data/context'
 import { isTyping } from '../lib/dom'
 import { toggleTheme, usePreferences, useTheme } from '../lib/preferences'
-import { useProfile } from '../lib/profile'
+import { initial, useProfile } from '../lib/profile'
+import { Monogram } from './ProfileCard'
 import { BookClubMark, OrthodoxCross } from './OrthodoxCross'
 
 const NAV = [
@@ -107,16 +108,10 @@ export function Layout() {
   )
 }
 
-/** The reader's initial, once they have given their name in their profile. */
+/** The reader's initial on their chosen colour, once they have given their name in their profile. */
 function Avatar() {
-  const initial = useProfile().name.trim()[0]?.toUpperCase()
-  return initial ? (
-    <span className="grid size-7 place-items-center rounded-full bg-gold font-display text-base font-semibold text-white dark:text-paper">
-      {initial}
-    </span>
-  ) : (
-    <UserRound className="size-[18px]" />
-  )
+  const profile = useProfile()
+  return initial(profile) ? <Monogram profile={profile} className="size-7 text-base" /> : <UserRound className="size-[18px]" />
 }
 
 /** "ORTHODOX" set small above "Book Club": the site's name as a two-line lockup. */

@@ -1,14 +1,17 @@
 import { readingMinutes } from '../lib/format'
-import type { Father, GlossaryEntry, Prayer, ReadingList, ResolvedReading, SiteInfo, Work } from '../types'
+import type { Father, GlossaryEntry, Prayer, ReadingList, ResolvedReading, Saint, SiteInfo, Work } from '../types'
 
 export interface Library {
   site: SiteInfo
   prayer?: Prayer
   glossary: GlossaryEntry[]
+  /** Patron saints for the profile. */
+  saints: Saint[]
   fathers: Father[]
   works: Work[]
   readingLists: ReadingList[]
   father(id: string): Father | undefined
+  saint(id: string): Saint | undefined
   work(id: string): Work | undefined
   readingList(id: string): ReadingList | undefined
   /** The list's readings joined with their works and chapters, in order. Cached. */
@@ -26,13 +29,15 @@ export function buildLibrary(input: {
   site: SiteInfo
   prayer?: Prayer
   glossary?: GlossaryEntry[]
+  saints?: Saint[]
   fathers: Father[]
   works: Work[]
   readingLists: ReadingList[]
   onWarning?: (message: string) => void
 }): Library {
-  const { site, prayer, glossary = [], fathers, works, readingLists, onWarning = console.warn } = input
+  const { site, prayer, glossary = [], saints = [], fathers, works, readingLists, onWarning = console.warn } = input
   const fatherById = new Map(fathers.map((f) => [f.id, f]))
+  const saintById = new Map(saints.map((s) => [s.id, s]))
   const workById = new Map(works.map((w) => [w.id, w]))
   const listById = new Map(readingLists.map((l) => [l.id, l]))
   const cache = new WeakMap<ReadingList, ResolvedReading[]>()
@@ -74,10 +79,12 @@ export function buildLibrary(input: {
     site,
     prayer,
     glossary,
+    saints,
     fathers,
     works,
     readingLists,
     father: (id) => fatherById.get(id),
+    saint: (id) => saintById.get(id),
     work: (id) => workById.get(id),
     readingList: (id) => listById.get(id),
     resolve,

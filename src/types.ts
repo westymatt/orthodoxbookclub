@@ -21,6 +21,8 @@ export interface LibraryManifest {
   prayer?: Prayer
   fathers: string
   glossary?: string
+  /** Patron saints readers can choose in their profile. */
+  saints?: string
   works: string[]
   readingLists: string[]
 }
@@ -43,6 +45,16 @@ export interface Father {
   lived?: string
   feastDays?: string[]
   bio?: string
+}
+
+/** A saint a reader may choose as their patron, with a fixed feast (New Calendar). */
+export interface Saint {
+  id: string
+  name: string
+  /** "MM-DD" */
+  feast: string
+  /** The Father in fathers.json, when the saint's writings are in the library. */
+  fatherId?: string
 }
 
 export interface Chapter {
