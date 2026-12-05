@@ -10,6 +10,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createHashRouter, RouterProvider } from 'react-router'
 import { Layout } from './components/Layout'
+import { PasswordGate } from './components/PasswordGate'
 import { RouteError } from './components/RouteError'
 import { LibraryProvider } from './data/LibraryProvider'
 import { About } from './pages/About'
@@ -52,8 +53,10 @@ const router = createHashRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <LibraryProvider>
-      <RouterProvider router={router} />
-    </LibraryProvider>
+    <PasswordGate>
+      <LibraryProvider>
+        <RouterProvider router={router} />
+      </LibraryProvider>
+    </PasswordGate>
   </StrictMode>,
 )

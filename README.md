@@ -80,6 +80,23 @@ builds, and publishes to GitHub Pages at the custom domain `orthodoxbookclub.org
 Settings → Pages). The social-preview image (`public/og-image.png`) and the meta tags in `index.html`
 use that address.
 
+### Password
+
+The deployed site asks for a shared password before showing anything. It is a simple gate that
+keeps casual visitors out. It is not real security: the files under `data/` and `pdfs/` can still
+be fetched by anyone who knows their URLs, and robots.txt and a `noindex` meta tag keep search
+engines away.
+
+The build embeds only the password's SHA-256 hash, read from the `SITE_PASSWORD_HASH` Actions secret:
+
+```sh
+printf '%s' 'the-password' | sha256sum | cut -d' ' -f1 | gh secret set SITE_PASSWORD_HASH
+```
+
+Then push (or re-run the workflow) to redeploy. Changing the password locks out everyone who
+unlocked with the old one. With no hash set, as in local `npm run dev`, the gate is off. To try it
+locally, run `VITE_SITE_PASSWORD_HASH=<hash> npm run build && npm run preview`.
+
 ## Project layout
 
 ```

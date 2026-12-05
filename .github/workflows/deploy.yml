@@ -29,6 +29,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          # SHA-256 hex of the site password; see "Password" in the README.
+          VITE_SITE_PASSWORD_HASH: ${{ secrets.SITE_PASSWORD_HASH }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
