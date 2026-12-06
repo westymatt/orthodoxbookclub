@@ -68,7 +68,7 @@ export function ReadingListCard({ list }: { list: ReadingList }) {
           <ProgressBar done={done} total={readings.length} />
         </div>
       </div>
-      <ArrowRight className="absolute top-[6.5rem] right-6 size-4 text-muted opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+      <ArrowRight className="absolute top-[6.5rem] right-6 size-4 text-muted opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 pointer-coarse:opacity-60" />
     </Link>
   )
 }

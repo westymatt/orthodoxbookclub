@@ -113,6 +113,24 @@
   border-radius: 6px;
   background: white;
 }
+/* "Fit to the text": the page is drawn wider than the screen and its blank sides are clipped. */
+.pdf-cropped {
+  box-shadow: var(--page-shadow);
+  border-radius: 6px;
+  background: white;
+}
+.pdf-cropped .pdf-page {
+  box-shadow: none;
+  border-radius: 0;
+}
+/* Night pages: light print on a dark page. */
+.pdf-night .pdf-page,
+.pdf-night .pdf-cropped {
+  background: #161616;
+}
+.pdf-night .pdf-page canvas {
+  filter: invert(0.9) hue-rotate(180deg);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -177,4 +195,69 @@
 
 .reading-text ::selection {
   background: color-mix(in oklab, var(--gold) 30%, transparent);
+}
+
+/* The Text view is set on a sheet, like the PDF's pages. Page (black on white, dimmed a little in the
+   dark theme, as the PDF pages are), sepia and night each set the whole palette, whatever the site's
+   theme, so everything inside the sheet (page marks, glossary popovers) stays readable. */
+.surface-page,
+.surface-sepia,
+.surface-night {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (min-width: 40rem) {
+  .surface-page,
+  .surface-sepia,
+  .surface-night {
+    box-shadow: var(--page-shadow);
+  }
+}
+.surface-page {
+  --paper: #fff;
+  --surface: #fff;
+  --surface-2: #f3f1ec;
+  --ink: #1a1a1a;
+  --muted: #666;
+  --gold: #8a6420;
+  --gold-soft: #f6ecd4;
+  --wine: #7a1f2b;
+  --line: #ddd8cc;
+}
+.dark .surface-page {
+  --paper: #e6e2d9;
+  --surface: #e6e2d9;
+  --surface-2: #dcd8ce;
+  --line: #cbc6b9;
+}
+.surface-sepia {
+  --paper: #f1e3c4;
+  --surface: #f7ecd2;
+  --surface-2: #e8d8b4;
+  --ink: #3a2e1e;
+  --muted: #6d5b44;
+  --gold: #8a5f12;
+  --gold-soft: #ead9ae;
+  --wine: #7a1f2b;
+  --line: #dcc9a0;
+}
+.surface-night {
+  --paper: #0f0d0b;
+  --surface: #1e1915;
+  --surface-2: #29221c;
+  --ink: #d8ccb8;
+  --muted: #9a8d7e;
+  --gold: #dcb466;
+  --gold-soft: #3a2f1a;
+  --wine: #d06a78;
+  --line: #3a3029;
+}
+
+/* On a phone the site header tucks away while scrolling down a reading, and the reader's own bar
+   slides up to take its place. */
+.reader-toolbar {
+  transition: top 0.2s ease;
+}
+[data-header-hidden] .reader-toolbar {
+  top: 0;
 }

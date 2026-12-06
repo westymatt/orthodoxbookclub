@@ -34,12 +34,16 @@ export function Home() {
   return (
     <>
       <PageTitle />
-      <section className="relative overflow-hidden border-b border-line">
+      {/* On a phone, what to read next comes before the welcome. */}
+      <div className="mx-auto max-w-6xl px-4 pt-4 md:hidden">
+        <Today />
+      </div>
+      <section className="relative overflow-hidden border-b border-line max-md:mt-4">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_75%_20%,var(--gold-soft),transparent_70%)]"
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_auto]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-10 sm:px-6 sm:py-24 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="eyebrow">For catechumens, parish groups and households</p>
             <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-7xl">
@@ -61,7 +65,7 @@ export function Home() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Today className="mt-10" />
+        <Today className="mt-10 max-md:hidden" />
 
         <section className="mt-16" aria-label="How it works">
           <Steps items={STEPS} />
@@ -130,7 +134,7 @@ function Stats() {
         {items.map(([n, label]) => (
           <div key={label} className="flex flex-col items-center py-4 sm:flex-row sm:justify-center sm:gap-2">
             <dd className="font-display text-2xl font-semibold text-wine lining-nums tabular-nums sm:text-3xl">{n}</dd>
-            <dt className="text-[11px] text-muted sm:text-sm">{label}</dt>
+            <dt className="text-xs text-muted sm:text-sm">{label}</dt>
           </div>
         ))}
       </dl>

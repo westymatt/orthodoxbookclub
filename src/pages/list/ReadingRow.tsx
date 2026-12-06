@@ -36,7 +36,7 @@ export function ReadingRow({
     >
       <button
         onClick={() => setRead(r.key, !read)}
-        className={`mt-1 grid size-7 shrink-0 place-items-center rounded-full border-2 transition print:border ${
+        className={`relative mt-1 grid size-7 shrink-0 place-items-center rounded-full border-2 transition before:absolute before:-inset-2.5 print:border ${
           read
             ? 'border-gold bg-gold text-white print:border-line print:bg-transparent dark:text-paper'
             : 'border-line hover:border-gold'
@@ -127,7 +127,7 @@ function IconButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink disabled:opacity-30"
+      className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink disabled:opacity-30 pointer-coarse:size-10"
     >
       {children}
     </button>

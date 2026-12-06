@@ -89,6 +89,8 @@ export interface Work {
   /** Average words per PDF page; used for reading-time estimates. */
   wordsPerPage?: number
   /** Cover colour in the library. Defaults to "wine". */
+  /** Blank margin on each side of the PDF's pages, as a fraction of the page width (cropped on phones). */
+  pageMargin?: number
   color?: CoverColor
   tags?: string[]
   summary?: string

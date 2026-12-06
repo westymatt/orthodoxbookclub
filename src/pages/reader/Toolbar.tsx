@@ -1,5 +1,5 @@
 import { ArrowLeft, ExternalLink, Maximize2, Minimize2, Minus, Plus } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   setFocus,
@@ -7,10 +7,11 @@ import {
   stepTextSize,
   stepZoom,
   usePreferences,
+  useReaderView,
   useTextSize,
   useZoom,
-  type ReaderView,
 } from '../../lib/preferences'
+import { useScrollFraction } from './useScrollFraction'
 
 export function ReaderToolbar({
   backTo,
@@ -28,13 +29,14 @@ export function ReaderToolbar({
   page?: number
   textAvailable: boolean
 }) {
-  const { view, focus } = usePreferences()
-  const activeView: ReaderView = textAvailable ? view : 'pages'
+  const { focus } = usePreferences()
+  const preferred = useReaderView()
+  const activeView = textAvailable ? preferred : 'pages'
 
   return (
     <div
-      className={`sticky z-20 border-b border-line/70 bg-paper/90 backdrop-blur-md print:hidden ${
-        focus ? 'top-0' : 'top-16 max-md:top-[6.4rem]'
+      className={`reader-toolbar sticky z-20 border-b border-line/70 bg-paper/90 backdrop-blur-md print:hidden ${
+        focus ? 'top-0' : 'top-16'
       }`}
     >
       <div className="mx-auto flex h-12 max-w-5xl items-center gap-2 px-3 text-sm sm:gap-3 sm:px-6">
@@ -42,14 +44,14 @@ export function ReaderToolbar({
           <ArrowLeft className="size-4 shrink-0" />
           <span className="truncate max-sm:sr-only">{backLabel}</span>
         </Link>
-        <span className="ml-auto hidden shrink-0 text-xs text-muted tabular-nums lg:block">
+        <span className="ml-auto min-w-0 truncate text-xs text-muted tabular-nums">
           {position}
-          {page ? ` · page ${page}` : ''}
+          {page ? <span className="max-md:hidden"> · page {page}</span> : null}
         </span>
 
         {textAvailable && (
           <div
-            className="ml-auto flex shrink-0 rounded-full border border-line bg-surface p-0.5 text-xs lg:ml-0"
+            className="flex shrink-0 rounded-full border border-line bg-surface p-0.5 text-xs max-md:hidden"
             role="group"
             aria-label="View"
           >
@@ -68,13 +70,9 @@ export function ReaderToolbar({
           </div>
         )}
 
-        {activeView === 'pages' ? <ZoomControls /> : <TextSizeControls />}
+        <div className="max-md:hidden">{activeView === 'pages' ? <ZoomControls /> : <TextSizeControls />}</div>
 
-        <IconButton
-          onClick={() => setFocus(!focus)}
-          label={focus ? 'Leave focus mode (F)' : 'Focus mode (F)'}
-          className={textAvailable ? '' : 'ml-auto lg:ml-0'}
-        >
+        <IconButton onClick={() => setFocus(!focus)} label={focus ? 'Leave focus mode (F)' : 'Focus mode (F)'}>
           {focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
         </IconButton>
         <a
@@ -194,28 +192,7 @@ function TextSizeControls() {
 
 /** A thin gilded line showing how far down the page the reader has scrolled. */
 function ScrollProgress() {
-  const [fraction, setFraction] = useState(0)
-
-  useEffect(() => {
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const max = document.documentElement.scrollHeight - innerHeight
-      setFraction(max > 0 ? Math.min(1, scrollY / max) : 0)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    addEventListener('scroll', onScroll, { passive: true })
-    addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      removeEventListener('scroll', onScroll)
-      removeEventListener('resize', onScroll)
-    }
-  }, [])
-
+  const fraction = useScrollFraction()
   return (
     <div className="absolute inset-x-0 -bottom-px h-0.5" aria-hidden>
       <div className="h-full origin-left bg-gold" style={{ transform: `scaleX(${fraction})` }} />

@@ -60,6 +60,8 @@ for (const rel of manifest.works) {
   if (!fatherIds.has(w.author)) err(`${where}: author "${w.author}" is not in ${manifest.fathers}`)
   if (w.color && !COLORS.includes(w.color)) err(`${where}: color must be one of ${COLORS.join(', ')}`)
   if (w.wordsPerPage !== undefined && !(w.wordsPerPage > 0)) err(`${where}: wordsPerPage must be a positive number`)
+  if (w.pageMargin !== undefined && !(w.pageMargin >= 0 && w.pageMargin < 0.3))
+    err(`${where}: pageMargin must be a fraction of the page width from 0 to 0.3`)
   const pdf = join(PUBLIC, w.pdf ?? '')
   if (!w.pdf || !existsSync(pdf)) {
     err(`${where}: PDF not found: public/${w.pdf}`)

@@ -1,18 +1,19 @@
-import { Moon, Search, Sun, UserRound } from 'lucide-react'
-import { useEffect } from 'react'
+import { Menu, Moon, Search, Sun, UserRound } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { useLibrary } from '../data/context'
 import { isTyping } from '../lib/dom'
-import { toggleTheme, usePreferences, useTheme } from '../lib/preferences'
+import { toggleTheme, useIsPhone, usePreferences, useTheme } from '../lib/preferences'
+import { useScrollDirection } from '../lib/useScrollDirection'
 import { initial, useProfile } from '../lib/profile'
 import { Monogram } from './ProfileCard'
 import { BookClubMark, OrthodoxCross } from './OrthodoxCross'
 
 const NAV = [
-  { to: '/lists', label: 'Reading Lists', short: 'Lists' },
-  { to: '/library', label: 'Library', short: 'Library' },
-  { to: '/glossary', label: 'Glossary', short: 'Glossary' },
-  { to: '/together', label: 'Read Together', short: 'Together' },
+  { to: '/lists', label: 'Reading Lists' },
+  { to: '/library', label: 'Library' },
+  { to: '/glossary', label: 'Glossary' },
+  { to: '/together', label: 'Read Together' },
 ]
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -29,7 +30,11 @@ export function Layout() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   // Focus mode hides the site chrome, but only while reading.
-  const focus = usePreferences().focus && pathname.startsWith('/read/')
+  const reading = pathname.startsWith('/read/')
+  const focus = usePreferences().focus && reading
+  // On a phone, scrolling down a reading tucks the header away so the page gets the whole screen.
+  const phone = useIsPhone()
+  const headerHidden = useScrollDirection(reading && phone) === 'down'
 
   // "/" opens search from anywhere, as on many sites.
   useEffect(() => {
@@ -43,7 +48,11 @@ export function Layout() {
   }, [navigate])
 
   return (
-    <div className="flex min-h-dvh flex-col" data-focus={focus || undefined}>
+    <div
+      className="flex min-h-dvh flex-col"
+      data-focus={focus || undefined}
+      data-header-hidden={headerHidden || undefined}
+    >
       <a
         href="#main"
         onClick={(e) => {
@@ -57,7 +66,11 @@ export function Layout() {
       </a>
 
       {!focus && (
-        <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-md print:hidden">
+        <header
+          className={`sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-md transition-transform duration-200 print:hidden ${
+            headerHidden ? '-translate-y-full' : ''
+          }`}
+        >
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
             <Link to="/" className="flex items-center gap-3" aria-label={`${site.title}, home`}>
               <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#8a2633] to-[#561520] shadow-sm ring-1 ring-[#d7b46a]/40">
@@ -86,15 +99,9 @@ export function Layout() {
               >
                 {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
               </button>
+              <MobileMenu />
             </nav>
           </div>
-          <nav className="flex justify-center gap-1 border-t border-line/60 py-1.5 text-sm md:hidden" aria-label="Main">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={navClass}>
-                {n.short}
-              </NavLink>
-            ))}
-          </nav>
         </header>
       )}
 
@@ -104,6 +111,42 @@ export function Layout() {
 
       {!focus && <Footer />}
       <ScrollRestoration />
+    </div>
+  )
+}
+
+/** On a phone the four main links live in a menu, which keeps the header to one slim row. */
+function MobileMenu() {
+  const panel = useRef<HTMLDivElement>(null)
+  return (
+    <div className="md:hidden">
+      <button
+        type="button"
+        popoverTarget="site-menu"
+        className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+        aria-label="Menu"
+      >
+        <Menu className="size-5" />
+      </button>
+      <div
+        ref={panel}
+        id="site-menu"
+        popover="auto"
+        onClick={() => panel.current?.hidePopover()}
+        className="fixed inset-auto top-[3.75rem] right-3 m-0 w-56 rounded-2xl border border-line bg-surface p-2 text-ink shadow-xl"
+      >
+        {NAV.map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            className={({ isActive }) =>
+              `block rounded-xl px-4 py-3 text-base ${isActive ? 'bg-wine-soft text-wine' : 'hover:bg-surface-2'}`
+            }
+          >
+            {n.label}
+          </NavLink>
+        ))}
+      </div>
     </div>
   )
 }

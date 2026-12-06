@@ -2,7 +2,10 @@ import { FileText } from 'lucide-react'
 import { Fragment, use, useEffect, useMemo } from 'react'
 import { workText } from '../../data/text'
 import { chapterText } from '../../lib/chapterText'
-import { useTextSize } from '../../lib/preferences'
+import { GlossaryText } from '../../components/GlossaryText'
+import { useLibrary } from '../../data/context'
+import { glossaryMatcher, type GlossarySegment } from '../../lib/glossary'
+import { LINE_HEIGHTS, usePreferences, useTextSize } from '../../lib/preferences'
 import { highlight } from '../../lib/search'
 import type { Chapter, TextPage, TextParagraph, Work } from '../../types'
 
@@ -29,6 +32,7 @@ export function TextView({
 }) {
   const text = use(workText(work.id))
   const { size } = useTextSize()
+  const { lineHeight, surface } = usePreferences()
   const content = useMemo(
     () => (text ? chapterText(text, work, chapterId, start, end) : null),
     [text, work, chapterId, start, end],
@@ -38,6 +42,15 @@ export function TextView({
     [content, work, chapterId],
   )
 
+  // Each glossary term is underlined where it first appears in the reading, not every time.
+  const { glossary } = useLibrary()
+  const segments = useMemo(() => {
+    if (terms.length) return null
+    const match = glossaryMatcher(glossary)
+    const seen = new Set<string>()
+    return blocks.map((b) => (b.p.kind === 'heading' ? [] : b.parts.map((_, k) => match(partBody(b, k), seen))))
+  }, [blocks, glossary, terms.length])
+
   useEffect(() => {
     if (!content) onUnavailable()
     else onRendered?.()
@@ -46,8 +59,8 @@ export function TextView({
   if (!content) return null
 
   return (
-    <div className="mx-auto mt-10 max-w-[40rem]">
-      <p className="mb-8 flex items-start gap-2 rounded-xl bg-surface-2/60 px-4 py-2.5 text-xs leading-relaxed text-muted">
+    <div className="mx-auto mt-10 max-w-[46rem]">
+      <p className="mb-6 flex items-start gap-2 rounded-xl bg-surface-2/60 px-4 py-2.5 text-xs leading-relaxed text-muted">
         <FileText className="mt-0.5 size-3.5 shrink-0" />
         <span>
           Text taken from the PDF and set for easier reading. Footnotes are left out; switch to Pages to see the
@@ -56,10 +69,19 @@ export function TextView({
         </span>
       </p>
 
-      <div className="reading-text font-serif leading-[1.75] text-ink" style={{ fontSize: size }}>
-        {blocks.map((b, i) => (
-          <Block key={i} block={b} terms={terms} />
-        ))}
+      {/* The chapter is set on a sheet, like the PDF's pages: edge to edge on a phone, a card from `sm`. The
+          page numbers of the PDF sit in its left margin. */}
+      <div
+        className={`surface-${surface} -mx-4 px-5 py-8 sm:mx-0 sm:rounded-md sm:px-12 sm:py-12 lg:pl-[4.5rem]`}
+      >
+        <div
+          className="reading-text font-serif text-ink hyphens-auto"
+          style={{ fontSize: size, lineHeight: LINE_HEIGHTS[lineHeight] }}
+        >
+          {blocks.map((b, i) => (
+            <Block key={i} block={b} terms={terms} segments={segments?.[i]} />
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -107,7 +129,7 @@ function PageMark({ page }: { page: number }) {
   return (
     <span
       data-page={page}
-      className="absolute -left-20 hidden w-14 scroll-mt-32 pt-1 select-none text-right font-sans text-[11px] leading-none font-normal text-muted/80 not-italic tabular-nums lg:inline-block"
+      className="mr-1.5 inline-block scroll-mt-32 align-super font-sans text-xs leading-none font-normal text-muted/80 not-italic tabular-nums select-none lg:absolute lg:-left-[3.75rem] lg:mr-0 lg:w-12 lg:pt-1 lg:text-right lg:align-baseline"
       aria-hidden
     >
       p. {page}
@@ -115,7 +137,18 @@ function PageMark({ page }: { page: number }) {
   )
 }
 
-function Block({ block, terms }: { block: BlockData; terms: string[] }) {
+const SECTION = /^(\(\d+\)|\d+\.)\s*/
+
+/** The leading "(12)" / "12." of a numbered paragraph, if it has one. */
+const sectionMark = (b: BlockData) => (b.p.section !== undefined ? b.parts[0].text.match(SECTION) : null)
+
+/** A part's text without the section number, which is shown as a figure instead. */
+function partBody(b: BlockData, k: number): string {
+  const m = k === 0 ? sectionMark(b) : null
+  return m ? b.parts[k].text.slice(m[0].length) : b.parts[k].text
+}
+
+function Block({ block, terms, segments }: { block: BlockData; terms: string[]; segments?: GlossarySegment[][] }) {
   const { p, parts } = block
   if (p.kind === 'heading') {
     return (
@@ -126,7 +159,7 @@ function Block({ block, terms }: { block: BlockData; terms: string[] }) {
     )
   }
   // Show the section number as a figure: "(12) Text" / "12. Text".
-  const m = p.section !== undefined ? parts[0].text.match(/^(\(\d+\)|\d+\.)\s*/) : null
+  const m = sectionMark(block)
   const cls = p.kind === 'quote' ? 'my-4 border-l-2 border-gold/40 pl-5 text-[0.92em] italic text-ink/85' : 'mt-[0.9em]'
 
   return (
@@ -140,15 +173,26 @@ function Block({ block, terms }: { block: BlockData; terms: string[] }) {
               {p.section}
             </span>
           )}
-          <Highlighted text={k === 0 && m ? part.text.slice(m[0].length) : part.text} terms={terms} page={part.page} />
+          <Highlighted text={partBody(block, k)} terms={terms} page={part.page} segments={segments?.[k]} />
         </Fragment>
       ))}
     </p>
   )
 }
 
-function Highlighted({ text, terms, page }: { text: string; terms: string[]; page: number }) {
-  if (!terms.length) return text
+function Highlighted({
+  text,
+  terms,
+  page,
+  segments,
+}: {
+  text: string
+  terms: string[]
+  page: number
+  segments?: GlossarySegment[]
+}) {
+  // With no search to show, underline the words the glossary explains.
+  if (!terms.length) return segments ? <GlossaryText segments={segments} /> : text
   return highlight(text, terms).map((s, i) =>
     s.match ? (
       <mark key={i} data-hit={page} className="rounded-sm bg-gold/30 px-0.5 text-ink">

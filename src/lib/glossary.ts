@@ -14,7 +14,7 @@ export function glossaryMatcher(entries: GlossaryEntry[]) {
   const forms = entries
     .flatMap((entry) => [entry.term, ...(entry.aliases ?? [])].map((form) => ({ form, entry })))
     .sort((a, b) => b.form.length - a.form.length)
-  if (!forms.length) return (text: string): GlossarySegment[] => [{ text }]
+  if (!forms.length) return (text: string, _used?: Set<string>): GlossarySegment[] => [{ text }]
 
   const patterns = forms.map(({ form }) => {
     const body = escape(form)
@@ -28,9 +28,9 @@ export function glossaryMatcher(entries: GlossaryEntry[]) {
     re = new RegExp(`\\b(?:${forms.map(({ form }) => `(${escape(form)})`).join('|')})\\b`, 'g')
   }
 
-  return (text: string): GlossarySegment[] => {
+  // `used` may be shared across passages, to explain each term only once in a longer reading.
+  return (text: string, used: Set<string> = new Set()): GlossarySegment[] => {
     const out: GlossarySegment[] = []
-    const used = new Set<string>()
     let pos = 0
     for (const m of text.matchAll(re)) {
       const group = m.slice(1).findIndex((g) => g !== undefined)

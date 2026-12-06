@@ -9,16 +9,19 @@ import { PageTitle } from '../../components/ui'
 import { useLibrary } from '../../data/context'
 import { isTyping } from '../../lib/dom'
 import { asset, firstSection, pageSpan } from '../../lib/format'
-import { setFocus, usePreferences } from '../../lib/preferences'
+import { setFocus, usePreferences, useReaderView } from '../../lib/preferences'
 import { isRead, recordVisit, savePosition, setRead, useProgress } from '../../lib/progress'
 import { parseQuery } from '../../lib/search'
 import { NotFound } from '../NotFound'
+import { MobileBar } from './MobileBar'
 import { PdfPages } from './PdfPages'
+import { ReaderSettings } from './ReaderSettings'
 import { ReflectionNotes } from './ReflectionNotes'
 import { TextView } from './TextView'
 import { ReaderToolbar } from './Toolbar'
 import { scrollToPage, useCurrentPage } from './useCurrentPage'
 import { useReadingTimer } from './useReadingTimer'
+import { useWakeLock } from './useWakeLock'
 import { useReadingContext, type ReadingContext, type Stop } from './useReadingContext'
 
 export function Reader() {
@@ -33,7 +36,9 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
   const progress = useProgress()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
-  const { view: preferredView, focus } = usePreferences()
+  const { focus } = usePreferences()
+  const preferredView = useReaderView()
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   const { work, chapter, reading, list, key, startPage, endPage, next, prev } = ctx
   const read = isRead(progress, key)
@@ -52,6 +57,7 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
     recordVisit(work.id, chapter.id, list?.id)
   }, [work.id, chapter.id, list?.id])
   useReadingTimer()
+  useWakeLock()
 
   // Where the reader left off, captured once so it does not move as they scroll.
   const [resumeFrom, setResumeFrom] = useState(() => {
@@ -139,7 +145,7 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
         textAvailable={!textMissing}
       />
 
-      <article className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+      <article className="mx-auto max-w-5xl px-4 pt-10 max-md:pb-20 sm:px-6">
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-sm text-muted">
             {author?.name} ·{' '}
@@ -232,7 +238,14 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
               />
             </Suspense>
           ) : (
-            <PdfPages url={pdfUrl} start={startPage} end={endPage} terms={terms} onRendered={onRendered} />
+            <PdfPages
+              url={pdfUrl}
+              start={startPage}
+              end={endPage}
+              terms={terms}
+              margin={work.pageMargin}
+              onRendered={onRendered}
+            />
           )}
         </div>
 
@@ -285,6 +298,17 @@ function ReaderBody({ ctx }: { ctx: ReadingContext }) {
           </p>
         </footer>
       </article>
+
+      <MobileBar
+        prev={prev}
+        next={next}
+        page={page}
+        startPage={startPage}
+        endPage={endPage}
+        textAvailable={!textMissing}
+        onSettings={() => setSettingsOpen(true)}
+      />
+      <ReaderSettings open={settingsOpen} onClose={() => setSettingsOpen(false)} view={view} />
     </div>
   )
 }
