@@ -26,6 +26,12 @@ lists, preferences, remembered filters) is saved in their browser's localStorage
   - **Text:** the same chapter as reflowed text (extracted from the PDF), trimmed to exactly the
     chapter, with adjustable text size and page markers in the margin.
 
+  On a phone the reader opens in the Text view, tucks the site header away while you scroll, and
+  puts its controls in a bar at the bottom of the screen (previous/next reading, page, view,
+  settings). The settings sheet sets text size, line spacing and a page (black on white, like the PDF), sepia or night surface for the
+  Text view, and zoom, trimmed margins and night pages for the Pages view. The screen is kept awake
+  while reading, and glossary terms are underlined where they first appear.
+
   Both views have search highlighting, a scroll-progress bar and the current page. The reader
   remembers where you stopped ("continue from page 18"), and has a focus mode (`F`) that hides the
   site's header and footer. It has ←/→ keys for the previous/next reading, the prayer before
@@ -186,6 +192,8 @@ The order of `works` and `readingLists` is the order they appear on the site. `p
   then tells the reader where to begin and stop (e.g. "begins partway down the first page, at §16"),
   using the first number in `sections`.
 - `id` only has to be unique within the work. Reading lists refer to it.
+- `pageMargin` (optional, 0 to 0.3, default 0.08) is the blank margin on each side of the PDF's pages as a fraction of
+  the page width. The reader crops it on phones ("Fit to the text") so the print is larger.
 - `wordsPerPage` (optional) drives the reading-time estimates. `npm run scan-pdf` prints it for you.
 - `color` (optional) is the cover's liturgical colour: `wine` (default), `gold`, `green`, `blue` or `purple`.
 

@@ -1,20 +1,20 @@
 import { useId, useMemo } from 'react'
 import { Link } from 'react-router'
 import { useLibrary } from '../data/context'
-import { glossaryMatcher } from '../lib/glossary'
+import { glossaryMatcher, type GlossarySegment } from '../lib/glossary'
 
 /**
  * Renders a passage with glossary terms underlined. Each term opens a small
  * definition (a native popover: light-dismiss and Escape come for free).
  */
-export function GlossaryText({ children }: { children: string }) {
+export function GlossaryText({ children, segments }: { children?: string; segments?: GlossarySegment[] }) {
   const { glossary } = useLibrary()
   const match = useMemo(() => glossaryMatcher(glossary), [glossary])
   const base = useId()
 
   return (
     <>
-      {match(children).map((seg, i) => {
+      {(segments ?? match(children ?? '')).map((seg, i) => {
         if (!seg.entry) return seg.text
         const id = `${base}-${i}`
         return (
